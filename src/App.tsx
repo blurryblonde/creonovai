@@ -298,23 +298,23 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             >
               <label className="block text-sm">
                 <span className="mb-2 block opacity-80">Name</span>
-                <input name="name" type="text" autoComplete="name" required className="w-full rounded-2xl border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/50" />
+                <input name="name" type="text" autoComplete="name" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
               </label>
               <label className="block text-sm">
                 <span className="mb-2 block opacity-80">Email</span>
-                <input name="email" type="email" autoComplete="email" required className="w-full rounded-2xl border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/50" />
+                <input name="email" type="email" autoComplete="email" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
               </label>
               <label className="block text-sm">
                 <span className="mb-2 block opacity-80">Phone</span>
-                <input name="phone" type="tel" autoComplete="tel" required className="w-full rounded-2xl border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/50" />
+                <input name="phone" type="tel" autoComplete="tel" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
               </label>
               <label className="block text-sm">
                 <span className="mb-2 block opacity-80">Business name</span>
-                <input name="business" type="text" autoComplete="organization" required className="w-full rounded-2xl border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/50" />
+                <input name="business" type="text" autoComplete="organization" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
               </label>
               <label className="block text-sm md:col-span-2">
                 <span className="mb-2 block opacity-80">Where do leads slip through right now?</span>
-                <textarea name="leadGaps" rows={4} required className="w-full rounded-2xl border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/50 resize-y" />
+                <textarea name="leadGaps" rows={4} required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300 resize-y" />
               </label>
               <div className="md:col-span-2">
                 <MagneticButton className="bg-black text-white dark:bg-white dark:text-black">
