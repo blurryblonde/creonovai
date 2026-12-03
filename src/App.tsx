@@ -148,7 +148,8 @@ function HomePage({ onReview }: { onReview: () => void }) {
   const handleInquirySubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormStatus("sending");
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
     try {
       const response = await fetch("https://formsubmit.co/ajax/creonovai@gmail.com", {
         method: "POST",
@@ -160,7 +161,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
         throw new Error("Submission failed");
       }
       setFormStatus("success");
-      event.currentTarget.reset();
+      form.reset();
     } catch {
       setFormStatus("error");
     }
