@@ -990,7 +990,7 @@ function GlassCard({ children, className = "" }: { children: React.ReactNode; cl
 --------------------------------------------- */
 function MarqueeLine() {
   const text =
-    AI ASSISTANTS · AUTOMATED WORKFLOWS · LESS BUSYWORK · MORE TIME TO LIVE · ;
+    "AI ASSISTANTS · AUTOMATED WORKFLOWS · LESS BUSYWORK · MORE TIME TO LIVE · ";
   return (
     <div className="relative z-10 border-y border-white/25 dark:border-white/10 bg-white/45 dark:bg-white/[0.05] backdrop-blur overflow-hidden">
       <div className="whitespace-nowrap flex">
