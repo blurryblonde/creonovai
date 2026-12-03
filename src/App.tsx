@@ -168,9 +168,10 @@ function HomePage({ onReview }: { onReview: () => void }) {
             transition={{ delay: 0.05, duration: 0.65 }}
             className="text-5xl md:text-6xl font-semibold leading-[1.02]"
           >
-            Intelligence that works{" "}
-            <span className="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
-              for you.
+            Intelligence that
+            <br />
+            <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
+              Works for You.
             </span>
           </motion.h1>
 
