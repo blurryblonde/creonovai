@@ -15,8 +15,6 @@ import {
 
 type Page = "home" | "demo";
 
-const CALENDLY = "https://calendly.com/creonovai/30min";
-
 export default function App() {
   const [page, setPage] = useState<Page>("home");
   const [dark, setDark] = useState(true);
@@ -187,11 +185,8 @@ function HomePage({ onReview }: { onReview: () => void }) {
             className="flex flex-wrap gap-3 items-center"
           >
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              Explore what you can hand off <ArrowRight className="h-4 w-4" />
+              Start an inquiry <ArrowRight className="h-4 w-4" />
             </MagneticButton>
-            <a href={CALENDLY} target="_blank" rel="noreferrer" className="text-sm underline opacity-80 hover:opacity-100">
-              or book a time to talk
-            </a>
           </motion.div>
         </div>
       </section>
@@ -273,7 +268,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
           </GlassCard>
         </div>
 
-        {/* Find your first time-saving opportunity */}
+        {/* Send an inquiry */}
         <div className="mt-12" id="try-it-form">
           <GlassCard className="p-6 md:p-8">
             <div className="flex items-end justify-between gap-3 flex-wrap">
@@ -281,9 +276,9 @@ function HomePage({ onReview }: { onReview: () => void }) {
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm">
                   Find your first time-saving opportunity
                 </div>
-                <h3 className="mt-3 text-3xl font-semibold">What would you rather not do manually?</h3>
+                <h3 className="mt-3 text-3xl font-semibold">What can we help you automate?</h3>
                 <p className="mt-1 text-slate-800/85 dark:text-slate-100/80">
-                  Tell us what keeps landing on your to-do list. We'll help identify what can be simplified or automated.
+                  Tell us a little about your business and the work you'd like to simplify.
                 </p>
               </div>
             </div>
