@@ -323,7 +323,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             <div className="text-xl font-semibold">Give the busywork a better way to get done.</div>
           </div>
           <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-            Explore what you can hand off <ArrowRight className="h-4 w-4" />
+            Start an inquiry <ArrowRight className="h-4 w-4" />
           </MagneticButton>
         </div>
       </section>
@@ -345,7 +345,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
           Back
         </GhostPill>
         <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-          Explore what you can hand off <ArrowRight className="h-4 w-4" />
+          Start an inquiry <ArrowRight className="h-4 w-4" />
         </MagneticButton>
       </div>
 
@@ -382,7 +382,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              Explore what you can hand off <ArrowRight className="h-4 w-4" />
+              Start an inquiry <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </div>
         </GlassCard>
