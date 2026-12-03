@@ -110,7 +110,7 @@ export default function App() {
             transition={{ duration: 0.45 }}
             className="relative z-10"
           >
-            <HomePage onDemo={() => setPage("demo")} onReview={scrollToForm} />
+            <HomePage onReview={scrollToForm} />
           </motion.main>
         )}
 
@@ -146,7 +146,7 @@ export default function App() {
 /* ---------------------------------------------
    HOME PAGE
 --------------------------------------------- */
-function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => void }) {
+function HomePage({ onReview }: { onReview: () => void }) {
   return (
     <>
       {/* Hero */}
