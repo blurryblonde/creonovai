@@ -882,23 +882,6 @@ function Metric({ label, value, accent }: { label: string; value: string; accent
   );
 }
 
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] px-3 py-1 backdrop-blur">
-      {children}
-    </span>
-  );
-}
-
-function SummaryCard({ title, copy }: { title: string; copy: string }) {
-  return (
-    <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/60 dark:bg-white/[0.06] backdrop-blur p-4">
-      <div className="text-sm font-semibold">{title}</div>
-      <div className="mt-1 text-sm text-slate-800/85 dark:text-slate-100/80">{copy}</div>
-    </div>
-  );
-}
-
 /* ---------------------------------------------
    VISUALS
 --------------------------------------------- */
