@@ -175,7 +175,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            We create AI assistants and automated workflows that handle repetitive tasks, organize information and keep your business moving — so you can focus on the work that matters.
+            AI assistants capture new leads, organize every inquiry and follow up automatically — helping you respond faster and keep opportunities from slipping through the cracks.
           </motion.p>
 
           <motion.div
@@ -185,7 +185,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             className="flex flex-wrap gap-3 items-center"
           >
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              Start an inquiry <ArrowRight className="h-4 w-4" />
+              See what AI can do <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </motion.div>
         </div>
@@ -205,26 +205,26 @@ function HomePage({ onReview }: { onReview: () => void }) {
           <GlassCard className="lg:col-span-2 p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">The problem</div>
             <h2 className="text-2xl font-semibold mt-1">
-              Your business has better things to do.
+              Every missed inquiry is a missed opportunity.
             </h2>
             <div className="mt-5 grid md:grid-cols-3 gap-3">
-              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The repetitive task" copy="Repetitive admin pulls you away from customers, growth and the work only you can do." />
-              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The scattered details" copy="Important details end up scattered across inboxes, spreadsheets and messages." />
-              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The endless to-do list" copy="The little tasks pile up: reminders, updates, follow-ups and the same steps repeated every week." />
+              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The repetitive task" copy="New inquiries arrive while you're busy, after hours or across different channels." />
+              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The scattered details" copy="Without one organized place for every lead, requests can get overlooked or forgotten." />
+              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The endless to-do list" copy="Slow or inconsistent follow-up gives potential customers a reason to move on." />
             </div>
           </GlassCard>
 
           <GlassCard className="p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">The real return</div>
             <h3 className="mt-1 text-xl font-semibold">
-              More time back in your day
+              Turn more inquiries into conversations
             </h3>
             <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
-              Give repetitive work to reliable AI assistants and automated workflows, so you can spend more time serving customers, growing your business and living your life.
+              Capture each inquiry, respond promptly, keep lead details organized and trigger consistent follow-up — while keeping you in control of important decisions.
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
-                Explore what you can hand off <ArrowRight className="h-4 w-4" />
+                Start an inquiry <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </div>
           </GlassCard>
@@ -237,23 +237,23 @@ function HomePage({ onReview }: { onReview: () => void }) {
             <div className="mt-5 grid md:grid-cols-2 gap-4">
               <OfferCard
                 icon={<Zap className="h-5 w-5" />}
-                title="Task support"
-                copy="Capture and organize incoming inquiries, so important details have a clear place to go."
+                title="Lead capture"
+                copy="Collect leads from your website forms and connected channels, then save their contact details and needs in one organized place."
               />
               <OfferCard
                 icon={<Workflow className="h-5 w-5" />}
-                title="Workflow automation"
-                copy="Coordinate scheduling steps, confirmations and reminders across the tools you already use."
+                title="Lead qualification"
+                copy="Ask the right qualifying questions, identify what each prospect needs and route high-priority opportunities to your team."
               />
               <OfferCard
                 icon={<Sparkles className="h-5 w-5" />}
-                title="Follow-through"
-                copy="Keep thoughtful follow-ups moving automatically, with clear rules and handoffs when a person needs to step in."
+                title="Instant follow-up"
+                copy="Send timely confirmations and personalized follow-ups, then schedule the next touch so warm leads don't go cold."
               />
               <OfferCard
                 icon={<LineChart className="h-5 w-5" />}
-                title="Workflow tracker"
-                copy="Keep records, updates and recurring admin organized without constant manual upkeep."
+                title="CRM & visibility"
+                copy="See every lead's status, conversation history, next step and handoff in one clear pipeline."
               />
             </div>
           </GlassCard>
@@ -261,9 +261,9 @@ function HomePage({ onReview }: { onReview: () => void }) {
           <GlassCard className="p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">How it works</div>
             <div className="mt-4 space-y-4 text-sm text-slate-800/85 dark:text-slate-100/80">
-              <StepLine n="01" title="A quick discovery call" copy="We identify the repetitive work taking up your time." />
-              <StepLine n="02" title="Built around your workflow" copy="We design and test assistants around your actual tools and processes." />
-              <StepLine n="03" title="Ongoing support" copy="We monitor, refine and improve the workflows as your business changes." />
+              <StepLine n="01" title="Map your lead journey" copy="We find where inquiries come in, where leads get missed and what follow-up should happen." />
+              <StepLine n="02" title="Connect your tools" copy="We connect your forms, CRM and messaging tools into one reliable workflow." />
+              <StepLine n="03" title="Optimize and improve" copy="We review performance, refine follow-up and keep your system aligned with your business." />
             </div>
           </GlassCard>
         </div>
@@ -274,11 +274,11 @@ function HomePage({ onReview }: { onReview: () => void }) {
             <div className="flex items-end justify-between gap-3 flex-wrap">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm">
-                  Find your first time-saving opportunity
+                  Never miss the next opportunity
                 </div>
-                <h3 className="mt-3 text-3xl font-semibold">What can we help you automate?</h3>
+                <h3 className="mt-3 text-3xl font-semibold">Let's improve your lead follow-up.</h3>
                 <p className="mt-1 text-slate-800/85 dark:text-slate-100/80">
-                  Tell us a little about your business and the work you'd like to simplify.
+                  Tell us about your business, where leads come from and how you currently follow up.
                 </p>
               </div>
             </div>
@@ -353,31 +353,30 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
         <GlassCard className="p-7">
           <div className="text-sm uppercase tracking-wider opacity-70">Demo narrative</div>
           <h1 className="mt-2 text-4xl font-semibold leading-tight">
-            Imagine your workday{" "}
-            <span className="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
-              after
-            </span>{" "}
-            Creo Novai.
+            From first inquiry to{" "}
+            <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
+              booked conversation.
+            </span>
           </h1>
           <p className="mt-3 text-slate-800/85 dark:text-slate-100/80">
-            Your AI assistants handle defined, repeatable tasks in the background — keeping work organized and moving while you focus on the bigger picture.
+            Here's an example of how an AI assistant can capture a website inquiry, qualify the prospect, update your CRM and keep follow-up moving — even when your team is busy.
           </p>
 
           <div className="mt-6 space-y-3">
             <SceneRow
               icon={<Zap className="h-5 w-5" />}
-              title="01 — Capture the work"
-              copy="New requests and information are collected, organized and sent to the right workflow."
+              title="01 — Capture every inquiry"
+              copy="A prospect submits your website form. Their details and request are instantly added to your lead pipeline."
             />
             <SceneRow
               icon={<Workflow className="h-5 w-5" />}
-              title="02 — Let the routine work happen"
-              copy="Your assistant follows the instructions you set: updating records, preparing follow-ups, sending reminders or moving a task forward."
+              title="02 — Respond and qualify"
+              copy="The assistant sends a prompt confirmation, asks useful follow-up questions and records what the prospect needs."
             />
             <SceneRow
               icon={<LineChart className="h-5 w-5" />}
-              title="03 — Keep people in control"
-              copy="See what has happened, what needs attention and where a person should review or step in."
+              title="03 — Follow up until the next step"
+              copy="A tailored follow-up sequence keeps the conversation warm, while your team is alerted when a human touch or booking is needed."
             />
           </div>
 
@@ -391,8 +390,8 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
         <GlassCard className="p-0 overflow-hidden">
           <div className="p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
             <div>
-              <div className="text-sm font-semibold">Example workflow</div>
-              <div className="text-xs opacity-75">AI assistants + automated workflows</div>
+              <div className="text-sm font-semibold">Example lead workflow</div>
+              <div className="text-xs opacity-75">Website inquiry → CRM → follow-up</div>
             </div>
             <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
@@ -402,18 +401,18 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
 
           <div className="p-6 space-y-4">
             <div className="grid grid-cols-3 gap-3">
-              <Metric label="Tasks handled" value="14" accent="blue" />
-              <Metric label="Time returned" value="6" accent="blue" />
-              <Metric label="Workflows running" value="9" accent="blue" />
+              <Metric label="New leads" value="12" accent="blue" />
+              <Metric label="Needs follow-up" value="4" accent="blue" />
+              <Metric label="Appointments" value="5" accent="blue" />
             </div>
 
             <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
               <div className="text-xs uppercase tracking-wider opacity-70">Assistant summary</div>
               <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                “Your recurring updates are organized, follow-ups are prepared and routine tasks are moving. Items needing your attention are clearly flagged.”
+                “A new website inquiry has been captured. The prospect received a confirmation, their needs were recorded and a follow-up is scheduled. One high-priority lead is ready for your review.”
               </div>
               <div className="mt-3">
-                <Waveform slow text="Routine tasks organized, follow-ups prepared and workflows moving. Items needing your attention are clearly flagged." />
+                <Waveform slow text="New inquiry captured. Confirmation sent. Lead qualified. Follow-up scheduled. One prospect flagged for your attention." />
               </div>
             </div>
 
@@ -421,9 +420,9 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
               <div className="text-xs uppercase tracking-wider opacity-70">Recent activity</div>
               <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
                 {[
-                  ["New task", "Request captured and organized"],
-                  ["Task update", "Reminder scheduled"],
-                  ["Follow-through", "Follow-through prepared for review"],
+                  ["New website lead", "Details captured in CRM"],
+                  ["First response", "Confirmation sent automatically"],
+                  ["Follow-up", "Next touch scheduled"],
                 ].map(([a, b]) => (
                   <div key={a} className="flex items-center justify-between gap-3">
                     <div className="inline-flex items-center gap-2">
@@ -439,7 +438,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
             <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
               <div className="text-xs uppercase tracking-wider opacity-70">Behind the scenes</div>
               <p className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                Request → assistant action → human review when needed → completed workflow. Clear. Consistent. Measurable.
+                Website form → lead captured → instant response → qualification → scheduled follow-up → human handoff. An illustrative workflow, configured around your business.
               </p>
             </div>
           </div>
@@ -510,7 +509,7 @@ function DashboardPreview() {
           <div className="p-5 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
             <div>
               <div className="text-sm font-semibold">Performance</div>
-              <div className="text-xs opacity-75">Tasks handled, workflows and time-saving opportunities</div>
+              <div className="text-xs opacity-75">Leads captured, workflows and time-saving opportunities</div>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-xs">
               <Badge>Task support</Badge>
