@@ -229,7 +229,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
-                See it reply to you <ArrowRight className="h-4 w-4" />
+                Explore the workflow <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </div>
           </GlassCard>
@@ -279,7 +279,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             <div className="flex items-end justify-between gap-3 flex-wrap">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm">
-                  Never miss the next opportunity
+                  Designed around your business
                 </div>
                 <h3 className="mt-3 text-3xl font-semibold">Let's make your day-to-day work easier.</h3>
                 <p className="mt-1 text-slate-800/85 dark:text-slate-100/80">
@@ -328,7 +328,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             <div className="text-xl font-semibold">Spend less time managing work. More time moving forward.</div>
           </div>
           <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-            See it reply to you <ArrowRight className="h-4 w-4" />
+            Explore the workflow <ArrowRight className="h-4 w-4" />
           </MagneticButton>
         </div>
       </section>
@@ -350,7 +350,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
           Back
         </GhostPill>
         <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-          See it reply to you <ArrowRight className="h-4 w-4" />
+          Explore the workflow <ArrowRight className="h-4 w-4" />
         </MagneticButton>
       </div>
 
@@ -387,7 +387,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              See it reply to you <ArrowRight className="h-4 w-4" />
+              Explore the workflow <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </div>
         </GlassCard>
@@ -396,7 +396,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
           <div className="p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
             <div>
               <div className="text-sm font-semibold">Example automated workflow</div>
-              <div className="text-xs opacity-75">Task trigger → connected tools → completed workflow</div>
+              <div className="text-xs opacity-75">Illustrative example · task trigger → connected tools → completed workflow</div>
             </div>
             <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
@@ -412,7 +412,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
             </div>
 
             <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Assistant summary</div>
+              <div className="text-xs uppercase tracking-wider opacity-70">Illustrative assistant summary</div>
               <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
                 “Routine updates are complete, information is organized and recurring tasks are moving. Your team has a clear summary of what needs attention and what has already been handled.”
               </div>
@@ -497,7 +497,7 @@ function DashboardPreview() {
               </div>
 
               <div className="mt-5 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-                <div className="text-xs uppercase tracking-wider opacity-70">System summary</div>
+                <div className="text-xs uppercase tracking-wider opacity-70">Illustrative system summary</div>
                 <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
                   “Your recurring updates are organized, follow-ups are prepared and routine tasks are moving. Items needing your attention are clearly flagged.”
                 </div>
@@ -513,8 +513,8 @@ function DashboardPreview() {
         <GlassCard className="lg:col-span-3 p-0 overflow-hidden">
           <div className="p-5 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
             <div>
-              <div className="text-sm font-semibold">Performance</div>
-              <div className="text-xs opacity-75">Workflows running, tasks handled and time returned</div>
+              <div className="text-sm font-semibold">Workflow overview</div>
+              <div className="text-xs opacity-75">An illustrative snapshot of work moving across connected systems</div>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-xs">
               <Badge>Task support</Badge>
@@ -538,7 +538,7 @@ function DashboardPreview() {
             </div>
 
             <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Top outcomes</div>
+              <div className="text-xs uppercase tracking-wider opacity-70">Example workflow status</div>
               <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
                 {[
                   ["Organized", "14"],
