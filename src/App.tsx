@@ -283,9 +283,13 @@ function HomePage({ onReview }: { onReview: () => void }) {
             </div>
 
             <form
+              action="https://formsubmit.co/creonovai@gmail.com"
+              method="POST"
               className="mt-6 grid md:grid-cols-2 gap-4"
-              onSubmit={(event) => event.preventDefault()}
             >
+              <input type="hidden" name="_subject" value="New Creo Novai website inquiry" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
               <label className="block text-sm">
                 <span className="mb-2 block opacity-80">Name</span>
                 <input name="name" type="text" autoComplete="name" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
@@ -307,10 +311,10 @@ function HomePage({ onReview }: { onReview: () => void }) {
                 <textarea name="timeConsumingTasks" rows={4} required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300 resize-y" />
               </label>
               <div className="md:col-span-2">
-                <MagneticButton className="bg-black text-white dark:bg-white dark:text-black">
+                <MagneticButton type="submit" className="bg-black text-white dark:bg-white dark:text-black">
                   Send it <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
-                <p className="mt-2 text-xs opacity-65">This form is a preview and is not accepting submissions yet.</p>
+                <p className="mt-2 text-xs opacity-65">Your inquiry will be sent to our inbox. The first submission may require email verification.</p>
               </div>
             </form>
           </GlassCard>
@@ -759,10 +763,12 @@ function northStarPath() {
 function MagneticButton({
   children,
   onClick,
+  type = "button",
   className = "",
 }: {
   children: React.ReactNode;
   onClick?: () => void;
+  type?: "button" | "submit";
   className?: string;
 }) {
   const ref = useRef<HTMLButtonElement | null>(null);
@@ -798,6 +804,7 @@ function MagneticButton({
   return (
     <motion.button
       ref={ref}
+      type={type}
       style={{ x: sx, y: sy }}
       onClick={onClick}
       className={
