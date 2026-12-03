@@ -177,7 +177,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            We're not selling AI. We're selling peace of mind, saved time and more opportunities to make money. We design intelligent systems that take repetitive work off your plate, connect your tools and help your business run smoothly — so you can focus on customers, growth and the work that matters.
+            Your business shouldn't have to spend its time managing tasks that could be handled by intelligent systems. We design AI assistants and automated workflows that reduce repetitive work, streamline operations, improve customer experiences and help businesses grow — without adding more to their team's workload.
           </motion.p>
 
           <motion.div
@@ -233,27 +233,27 @@ function HomePage({ onReview }: { onReview: () => void }) {
         {/* Where we make an impact + process */}
         <div className="mt-10 grid lg:grid-cols-3 gap-6">
           <GlassCard className="lg:col-span-2 p-6">
-            <div className="text-sm uppercase tracking-wider opacity-70">What we take off your plate</div>
+            <div className="text-sm uppercase tracking-wider opacity-70">Four ways we create value</div>
             <div className="mt-5 grid md:grid-cols-2 gap-4">
               <OfferCard
                 icon={<Zap className="h-5 w-5" />}
-                title="Marketing & content workflows"
-                copy="Plan, organize and repurpose content, coordinate campaigns and keep recurring marketing tasks moving with less manual effort."
+                title="Get your time back"
+                copy="Automate repetitive admin, follow-ups, scheduling, data entry and everyday tasks."
               />
               <OfferCard
                 icon={<Workflow className="h-5 w-5" />}
-                title="Customer communication"
-                copy="Support timely, consistent customer responses, route requests and keep conversations moving across the right channels."
+                title="Reduce operating costs"
+                copy="Reduce manual workload, unnecessary processes and the time spent switching between tools."
               />
               <OfferCard
                 icon={<Sparkles className="h-5 w-5" />}
-                title="Admin & operations"
-                copy="Automate repetitive data entry, document handling, scheduling, reminders and recurring administrative tasks."
+                title="Create more opportunities"
+                copy="Improve customer follow-through, streamline marketing and help your business capture opportunities."
               />
               <OfferCard
                 icon={<LineChart className="h-5 w-5" />}
-                title="Connected systems & insights"
-                copy="Connect the tools you already use, reduce duplicate work and make important information easier to find and act on."
+                title="Work smarter"
+                copy="Connect your tools, build intelligent assistants and create systems that work together."
               />
             </div>
           </GlassCard>
