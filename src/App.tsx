@@ -532,7 +532,7 @@ function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: 
           <div className="p-5 grid md:grid-cols-3 gap-4">
             <Metric label="Tasks handled" value="14" />
             <Metric label="Time returned" value="6" />
-            <Metric label="Workflows running sent" value="9" />
+            <Metric label="Workflows running" value="9" />
 
             <div className="md:col-span-2 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4 relative overflow-hidden">
               <div className="hud-grid absolute inset-0 opacity-35 dark:opacity-50 pointer-events-none" />
