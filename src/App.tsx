@@ -132,7 +132,7 @@ export default function App() {
             <div className="text-sm tracking-[0.25em] opacity-80">CREO NOVAI</div>
           </div>
           <div className="text-sm opacity-80 text-slate-800 dark:text-slate-200 text-center">
-            Work smarter, not harder. · hello@creonovai.com
+            Work smarter, not harder.
           </div>
         </div>
       </footer>
