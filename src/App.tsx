@@ -204,7 +204,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
         <DashboardPreview />
       </section>
 
-      {/* Problem + founding offer */}
+      {/* Problem + value */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <div className="grid lg:grid-cols-3 gap-6">
           <GlassCard className="lg:col-span-2 p-6">
@@ -229,7 +229,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
-                Start an inquiry <ArrowRight className="h-4 w-4" />
+                See it reply to you <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </div>
           </GlassCard>
@@ -316,7 +316,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
                 <MagneticButton className="bg-black text-white dark:bg-white dark:text-black">
                   Send it <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
-                <p className="mt-2 text-xs opacity-65">Demo form only — submissions aren't connected yet.</p>
+                <p className="mt-2 text-xs opacity-65">This form is a preview and is not accepting submissions yet.</p>
               </div>
             </form>
           </GlassCard>
@@ -328,7 +328,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             <div className="text-xl font-semibold">Give the busywork a better way to get done.</div>
           </div>
           <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-            Start an inquiry <ArrowRight className="h-4 w-4" />
+            See it reply to you <ArrowRight className="h-4 w-4" />
           </MagneticButton>
         </div>
       </section>
@@ -350,7 +350,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
           Back
         </GhostPill>
         <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-          Start an inquiry <ArrowRight className="h-4 w-4" />
+          See it reply to you <ArrowRight className="h-4 w-4" />
         </MagneticButton>
       </div>
 
@@ -387,7 +387,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              Start an inquiry <ArrowRight className="h-4 w-4" />
+              See it reply to you <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </div>
         </GlassCard>
