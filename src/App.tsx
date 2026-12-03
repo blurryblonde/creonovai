@@ -177,7 +177,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            We build intelligent assistants and automated workflows that take repetitive work off your plate — saving time, reducing manual costs and helping your business run more smoothly. From marketing and customer communication to admin and operations, your systems work together so you can focus on growing your business.
+            We're not selling AI. We're selling peace of mind, saved time and more opportunities to make money. We design intelligent systems that take repetitive work off your plate, connect your tools and help your business run smoothly — so you can focus on customers, growth and the work that matters.
           </motion.p>
 
           <motion.div
@@ -198,11 +198,6 @@ function HomePage({ onReview }: { onReview: () => void }) {
 
       {/* Ticker */}
       <MarqueeLine />
-
-      {/* Dashboard Preview */}
-      <section className="mx-auto max-w-7xl px-6 pb-10 pt-6">
-        <DashboardPreview />
-      </section>
 
       {/* Problem + value */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
