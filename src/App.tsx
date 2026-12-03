@@ -43,7 +43,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-white text-slate-950 dark:bg-[#070A12] dark:text-slate-50">
+    <div className="min-h-screen relative overflow-hidden bg-[#fff7eb] text-slate-950 dark:bg-[#070A12] dark:text-slate-50">
       <GlobalStyles />
       <LavaAura />
 
@@ -58,6 +58,7 @@ export default function App() {
             <LogoMark />
             <div className="text-left">
               <div className="tracking-[0.28em] text-sm font-semibold">CREO NOVAI</div>
+              <div className="text-xs opacity-70 leading-tight">AI assistants & workflow automation</div>
             </div>
           </button>
 
@@ -131,7 +132,7 @@ export default function App() {
             <div className="text-sm tracking-[0.25em] opacity-80">CREO NOVAI</div>
           </div>
           <div className="text-sm opacity-80 text-slate-800 dark:text-slate-200 text-center">
-            Truckee, CA · hello@creonovai.com
+            Work smarter, not harder. · hello@creonovai.com
           </div>
         </div>
       </footer>
@@ -148,6 +149,15 @@ function HomePage({ onReview }: { onReview: () => void }) {
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-6 pt-10 pb-8">
         <div className="flex flex-col gap-6">
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55 }}
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/50 dark:border-white/12 bg-white/75 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm"
+          >
+            <Sparkles className="h-4 w-4" />
+            AI assistants & workflow automation
+          </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -167,7 +177,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            We build AI assistants and automated workflows that take repetitive, time-consuming work off your plate — from organizing information and managing follow-ups to keeping everyday tasks moving. Spend less time managing the busywork and more time growing your business and enjoying your life.
+            We create AI assistants and automated workflows that handle repetitive tasks, organize information and keep your business moving — so you can focus on the work that matters.
           </motion.p>
 
           <motion.div
@@ -585,7 +595,7 @@ function GlobalStyles() {
           transparent 60%);
         transition: opacity 220ms ease;
         opacity: 0.85;
-        mix-blend-mode: normal;
+        mix-blend-mode: soft-light;
       }
       @keyframes marquee {
         0% { transform: translateX(0%); }
@@ -612,7 +622,7 @@ function GlobalStyles() {
 
       .lava {
         background-size: 240% 240%;
-        animation: pan 26s ease-in-out infinite;
+        animation: pan 26s ease-in-out infinite, hue 40s linear infinite;
       }
 
       .floaty { animation: floaty 10s ease-in-out infinite; }
