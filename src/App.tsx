@@ -15,6 +15,8 @@ import {
 
 type Page = "home" | "demo";
 
+const CALENDLY = "https://calendly.com/creonovai/30min";
+
 export default function App() {
   const [page, setPage] = useState<Page>("home");
   const [dark, setDark] = useState(true);
@@ -187,6 +189,9 @@ function HomePage({ onReview }: { onReview: () => void }) {
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
               See what AI can do <ArrowRight className="h-4 w-4" />
             </MagneticButton>
+            <a href={CALENDLY} target="_blank" rel="noreferrer" className="text-sm underline opacity-80 hover:opacity-100">
+              or book a time to talk
+            </a>
           </motion.div>
         </div>
       </section>
