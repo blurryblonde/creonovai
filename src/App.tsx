@@ -3,7 +3,6 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronLeft,
   LineChart,
   Moon,
@@ -205,7 +204,7 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
 
       {/* Dashboard Preview */}
       <section className="mx-auto max-w-7xl px-6 pb-10 pt-6">
-        <DashboardPreview onReview={onReview} onDemo={onDemo} />
+        <DashboardPreview />
       </section>
 
       {/* Problem + founding offer */}
@@ -464,7 +463,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
 /* ---------------------------------------------
    DASHBOARD (blue left panel + tech HUD details)
 --------------------------------------------- */
-function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: () => void }) {
+function DashboardPreview() {
   return (
     <div className="relative">
       <div className="grid lg:grid-cols-5 gap-6 items-stretch">
@@ -1022,14 +1021,6 @@ function Badge({ children }: { children: React.ReactNode }) {
     <span className="inline-flex items-center rounded-full border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] px-3 py-1 backdrop-blur">
       {children}
     </span>
-  );
-}
-
-function TinyAction({ children }: { children: React.ReactNode }) {
-  return (
-    <button className="text-xs rounded-full border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur hover:shadow transition">
-      {children}
-    </button>
   );
 }
 
