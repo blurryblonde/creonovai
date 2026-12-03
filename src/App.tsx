@@ -59,9 +59,9 @@ export default function App() {
             <LogoMark />
             <div className="text-left">
               <div className="tracking-[0.28em] text-xs opacity-80">CREO NOVAI</div>
-              <div className="text-sm font-semibold leading-tight">AI Strategy Architect</div>
+              <div className="text-sm font-semibold leading-tight">AI assistants & business automation</div>
               <div className="text-xs opacity-70 leading-tight">
-                Lead response systems for Tahoe service businesses
+                More time for business. More time for life.
               </div>
             </div>
           </button>
@@ -136,7 +136,7 @@ export default function App() {
             <div className="text-sm tracking-[0.25em] opacity-80">CREO NOVAI</div>
           </div>
           <div className="text-sm opacity-80 text-slate-800 dark:text-slate-200 text-center">
-            Creo Novai · Lead response systems for Tahoe service businesses · Truckee, CA · hello@creonovai.com
+            Creo Novai · More time for business. More time for life. · Truckee, CA · hello@creonovai.com
           </div>
         </div>
       </footer>
@@ -160,7 +160,7 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             className="inline-flex w-fit items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm"
           >
             <Sparkles className="h-4 w-4" />
-            Lead response systems for Tahoe service businesses
+            More time for business. More time for life.
           </motion.div>
 
           <motion.h1
@@ -169,9 +169,9 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             transition={{ delay: 0.05, duration: 0.65 }}
             className="text-5xl md:text-6xl font-semibold leading-[1.02]"
           >
-            Every lead answered in 60 seconds.{" "}
+            Intelligence that works{" "}
             <span className="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
-              Even at 9pm.
+              for you.
             </span>
           </motion.h1>
 
@@ -181,7 +181,7 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            Tahoe service businesses lose jobs to whoever replies first. We set up a system that instantly answers every inquiry, books the call on your calendar, and follows up until they reply. You just show up to the jobs.
+            We build AI assistants and automated workflows that take repetitive, time-consuming work off your plate — from organizing information and managing follow-ups to keeping everyday tasks moving. Spend less time managing the busywork and more time growing your business and enjoying your life.
           </motion.p>
 
           <motion.div
@@ -191,10 +191,10 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             className="flex flex-wrap gap-3 items-center"
           >
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              See it reply to you <ArrowRight className="h-4 w-4" />
+              Explore what you can hand off <ArrowRight className="h-4 w-4" />
             </MagneticButton>
             <a href={CALENDLY} target="_blank" rel="noreferrer" className="text-sm underline opacity-80 hover:opacity-100">
-              or book a 15-minute call
+              or book a time to talk
             </a>
           </motion.div>
         </div>
@@ -214,55 +214,55 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
           <GlassCard className="lg:col-span-2 p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">The problem</div>
             <h2 className="text-2xl font-semibold mt-1">
-              You're not short on leads. You're slow to answer them.
+              Your business has better things to do.
             </h2>
             <div className="mt-5 grid md:grid-cols-3 gap-3">
-              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The 8pm inquiry" copy="Someone fills out your form after dinner. You reply at 10am. They already booked someone else." />
-              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The job-site miss" copy="You can't answer the phone with your hands full. Half of those callers never leave a message." />
-              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The one-and-done" copy="You reply once, they go quiet, and the lead dies. Most jobs are won on the second or third follow-up." />
+              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The 8pm inquiry" copy="Repetitive admin pulls you away from customers, growth and the work only you can do." />
+              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The job-site miss" copy="Important details end up scattered across inboxes, spreadsheets and messages." />
+              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The one-and-done" copy="The little tasks pile up: reminders, updates, follow-ups and the same steps repeated every week." />
             </div>
           </GlassCard>
 
           <GlassCard className="p-6">
-            <div className="text-sm uppercase tracking-wider opacity-70">Founding client offer</div>
+            <div className="text-sm uppercase tracking-wider opacity-70">The real return</div>
             <h3 className="mt-1 text-xl font-semibold">
-              First 3 Tahoe businesses: setup for $500 (normally $1,500)
+              More time back in your day
             </h3>
             <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
-              In exchange, we ask for honest feedback and a short testimonial once it's working. Then $300/month for the first 3 months.
+              Give repetitive work to reliable AI assistants and automated workflows, so you can spend more time serving customers, growing your business and living your life.
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
-                See it reply to you <ArrowRight className="h-4 w-4" />
+                Explore what you can hand off <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </div>
           </GlassCard>
         </div>
 
-        {/* What we set up + process */}
+        {/* What we take off your plate + process */}
         <div className="mt-10 grid lg:grid-cols-3 gap-6">
           <GlassCard className="lg:col-span-2 p-6">
-            <div className="text-sm uppercase tracking-wider opacity-70">What we set up</div>
+            <div className="text-sm uppercase tracking-wider opacity-70">What we take off your plate</div>
             <div className="mt-5 grid md:grid-cols-2 gap-4">
               <OfferCard
                 icon={<Zap className="h-5 w-5" />}
-                title="Instant reply"
-                copy="Every form, DM or missed call gets a personal text and email within 60 seconds, 24/7."
+                title="Task support"
+                copy="Capture and organize incoming inquiries, so important details have a clear place to go."
               />
               <OfferCard
                 icon={<Workflow className="h-5 w-5" />}
-                title="Auto-booking"
-                copy="The reply includes your booking link. Calls land on your calendar with reminders."
+                title="Workflow automation"
+                copy="Coordinate scheduling steps, confirmations and reminders across the tools you already use."
               />
               <OfferCard
                 icon={<Sparkles className="h-5 w-5" />}
-                title="Follow-up"
-                copy="Leads who don't book get 3–5 friendly nudges over 10 days, and the nudges stop the moment they reply."
+                title="Follow-through"
+                copy="Keep thoughtful follow-ups moving automatically, with clear rules and handoffs when a person needs to step in."
               />
               <OfferCard
                 icon={<LineChart className="h-5 w-5" />}
                 title="Lead tracker"
-                copy="Every inquiry in one simple list, so nothing lives in your texts or your head."
+                copy="Keep records, updates and recurring admin organized without constant manual upkeep."
               />
             </div>
           </GlassCard>
@@ -270,24 +270,24 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
           <GlassCard className="p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">How it works</div>
             <div className="mt-4 space-y-4 text-sm text-slate-800/85 dark:text-slate-100/80">
-              <StepLine n="01" title="15-minute call" copy="We find where leads are slipping through." />
-              <StepLine n="02" title="Built in 7 days" copy="Set up and tested on your real forms and calendar." />
-              <StepLine n="03" title="We run it" copy="Monthly check-in and a one-page report on leads, reply time and bookings." />
+              <StepLine n="01" title="A quick discovery call" copy="We identify the repetitive work taking up your time." />
+              <StepLine n="02" title="Built around your workflow" copy="We design and test assistants around your actual tools and processes." />
+              <StepLine n="03" title="Ongoing support" copy="We monitor, refine and improve the workflows as your business changes." />
             </div>
           </GlassCard>
         </div>
 
-        {/* Try it yourself */}
+        {/* Find your first time-saving opportunity */}
         <div className="mt-12" id="try-it-form">
           <GlassCard className="p-6 md:p-8">
             <div className="flex items-end justify-between gap-3 flex-wrap">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm">
-                  Try it yourself
+                  Find your first time-saving opportunity
                 </div>
-                <h3 className="mt-3 text-3xl font-semibold">Fill this out. Check your phone.</h3>
+                <h3 className="mt-3 text-3xl font-semibold">What would you rather not do manually?</h3>
                 <p className="mt-1 text-slate-800/85 dark:text-slate-100/80">
-                  This form runs on the exact system we'd build for you. Watch how fast the reply comes in.
+                  Tell us what keeps landing on your to-do list. We'll help identify what can be simplified or automated.
                 </p>
               </div>
             </div>
@@ -313,7 +313,7 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
                 <input name="business" type="text" autoComplete="organization" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
               </label>
               <label className="block text-sm md:col-span-2">
-                <span className="mb-2 block opacity-80">Where do leads slip through right now?</span>
+                <span className="mb-2 block opacity-80">Which tasks take up more time than they should?</span>
                 <textarea name="leadGaps" rows={4} required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300 resize-y" />
               </label>
               <div className="md:col-span-2">
@@ -329,10 +329,10 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
         {/* Final CTA */}
         <div className="mt-8 rounded-3xl border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <div className="text-xl font-semibold">Stop losing jobs to slow replies.</div>
+            <div className="text-xl font-semibold">Give the busywork a better way to get done.</div>
           </div>
           <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-            See it reply to you <ArrowRight className="h-4 w-4" />
+            Explore what you can hand off <ArrowRight className="h-4 w-4" />
           </MagneticButton>
         </div>
       </section>
@@ -354,7 +354,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
           Back
         </GhostPill>
         <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-          See it reply to you <ArrowRight className="h-4 w-4" />
+          Explore what you can hand off <ArrowRight className="h-4 w-4" />
         </MagneticButton>
       </div>
 
@@ -362,37 +362,37 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
         <GlassCard className="p-7">
           <div className="text-sm uppercase tracking-wider opacity-70">Demo narrative</div>
           <h1 className="mt-2 text-4xl font-semibold leading-tight">
-            This is what your operation looks like{" "}
+            Imagine your workday{" "}
             <span className="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
               after
             </span>{" "}
             Creo Novai.
           </h1>
           <p className="mt-3 text-slate-800/85 dark:text-slate-100/80">
-            An inquiry comes in, a personal reply goes out, booking happens, and every next step is tracked automatically.
+            Your AI assistants handle defined, repeatable tasks in the background — keeping work organized and moving while you focus on the bigger picture.
           </p>
 
           <div className="mt-6 space-y-3">
             <SceneRow
               icon={<Zap className="h-5 w-5" />}
-              title="Scene 1 — Intake turns into intent"
-              copy="A form, DM, or missed-call inquiry is captured, tagged, and routed based on priority."
+              title="01 — Capture the work"
+              copy="New requests and information are collected, organized and sent to the right workflow."
             />
             <SceneRow
               icon={<Workflow className="h-5 w-5" />}
-              title="Scene 2 — The first reply goes out"
-              copy="A personal text and email arrive within 60 seconds, with a link to book a time."
+              title="02 — Let the routine work happen"
+              copy="Your assistant follows the instructions you set: updating records, preparing follow-ups, sending reminders or moving a task forward."
             />
             <SceneRow
               icon={<LineChart className="h-5 w-5" />}
-              title="Scene 3 — Every next step is visible"
-              copy="See response time, booked value, conversion, and next actions in one simple view."
+              title="03 — Keep people in control"
+              copy="See what has happened, what needs attention and where a person should review or step in."
             />
           </div>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              See it reply to you <ArrowRight className="h-4 w-4" />
+              Explore what you can hand off <ArrowRight className="h-4 w-4" />
             </MagneticButton>
           </div>
         </GlassCard>
@@ -401,7 +401,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
           <div className="p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
             <div>
               <div className="text-sm font-semibold">Example workflow</div>
-              <div className="text-xs opacity-75">Lead response + booking</div>
+              <div className="text-xs opacity-75">AI assistants + automated workflows</div>
             </div>
             <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
@@ -411,15 +411,15 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
 
           <div className="p-6 space-y-4">
             <div className="grid grid-cols-3 gap-3">
-              <Metric label="New inquiries" value="14" accent="blue" />
-              <Metric label="Calls booked" value="6" accent="blue" />
-              <Metric label="Follow-ups" value="9" accent="blue" />
+              <Metric label="Tasks handled" value="14" accent="blue" />
+              <Metric label="Time returned" value="6" accent="blue" />
+              <Metric label="Workflows running" value="9" accent="blue" />
             </div>
 
             <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
               <div className="text-xs uppercase tracking-wider opacity-70">Assistant summary</div>
               <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                “This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent.”
+                “Your recurring updates are organized, follow-ups are prepared and routine tasks are moving. Items needing your attention are clearly flagged.”
               </div>
               <div className="mt-3">
                 <Waveform slow text="This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent." />
@@ -430,9 +430,9 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
               <div className="text-xs uppercase tracking-wider opacity-70">Recent activity</div>
               <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
                 {[
-                  ["New inquiry", "Personal reply sent in 42 seconds"],
-                  ["Booking", "Consultation added to calendar"],
-                  ["Follow-up", "Friendly reminder sent"],
+                  ["New inquiry", "Request captured and organized"],
+                  ["Booking", "Reminder scheduled"],
+                  ["Follow-through", "Follow-through prepared for review"],
                 ].map(([a, b]) => (
                   <div key={a} className="flex items-center justify-between gap-3">
                     <div className="inline-flex items-center gap-2">
@@ -448,7 +448,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
             <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
               <div className="text-xs uppercase tracking-wider opacity-70">Behind the scenes</div>
               <p className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                Inquiry → instant reply → booking link → follow-up → lead tracker. Modular. Measurable.
+                Request → assistant action → human review when needed → completed workflow. Clear. Consistent. Measurable.
               </p>
             </div>
           </div>
@@ -493,7 +493,7 @@ function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: 
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="text-xs uppercase tracking-wider opacity-70">Example dashboard</div>
-                  <div className="mt-1 text-2xl font-semibold">Your week, at a glance</div>
+                  <div className="mt-1 text-2xl font-semibold">More clarity, less admin</div>
                 </div>
                 <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
                   <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
@@ -504,7 +504,7 @@ function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: 
               <div className="mt-5 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
                 <div className="text-xs uppercase tracking-wider opacity-70">System summary</div>
                 <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                  “This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent.”
+                  “Your recurring updates are organized, follow-ups are prepared and routine tasks are moving. Items needing your attention are clearly flagged.”
                 </div>
                 <div className="mt-3">
                   <Waveform slow blue text="This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent." />
@@ -519,26 +519,26 @@ function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: 
           <div className="p-5 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
             <div>
               <div className="text-sm font-semibold">Performance</div>
-              <div className="text-xs opacity-75">Lead activity, outcomes, and follow-through</div>
+              <div className="text-xs opacity-75">Tasks handled, workflows and time-saving opportunities</div>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-xs">
-              <Badge>Instant reply</Badge>
-              <Badge>Auto-booking</Badge>
-              <Badge>Follow-up</Badge>
-              <Badge>Analytics</Badge>
+              <Badge>Task support</Badge>
+              <Badge>Workflow automation</Badge>
+              <Badge>Follow-through</Badge>
+              <Badge>Visibility</Badge>
             </div>
           </div>
 
           <div className="p-5 grid md:grid-cols-3 gap-4">
-            <Metric label="New inquiries" value="14" />
-            <Metric label="Calls booked" value="6" />
-            <Metric label="Follow-ups sent" value="9" />
+            <Metric label="Tasks handled" value="14" />
+            <Metric label="Time returned" value="6" />
+            <Metric label="Workflows running sent" value="9" />
 
             <div className="md:col-span-2 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4 relative overflow-hidden">
               <div className="hud-grid absolute inset-0 opacity-35 dark:opacity-50 pointer-events-none" />
               <div className="text-xs uppercase tracking-wider opacity-70 relative">Flow</div>
               <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80 relative">
-                Every inquiry gets a reply, a next step, and a place in your lead tracker.
+                Routine work gets a clear process, the right next step and a place to track progress.
               </div>
             </div>
 
@@ -546,10 +546,10 @@ function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: 
               <div className="text-xs uppercase tracking-wider opacity-70">Top outcomes</div>
               <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
                 {[
-                  ["Answered", "14"],
-                  ["Booked", "6"],
-                  ["Follow-up", "9"],
-                  ["Closed-won", "1"],
+                  ["Organized", "14"],
+                  ["In progress", "6"],
+                  ["Follow-through", "9"],
+                  ["Completed", "1"],
                 ].map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between">
                     <span className="opacity-85">{k}</span>
@@ -562,9 +562,9 @@ function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: 
             <div className="md:col-span-3 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
               <div className="text-xs uppercase tracking-wider opacity-70">Recent activity</div>
               <div className="mt-3 grid md:grid-cols-3 gap-3 text-sm">
-                <SummaryCard title="Evening inquiry" copy="Personal reply sent in under a minute. Booking link included." />
-                <SummaryCard title="Calendar booking" copy="Consultation added to the calendar with a reminder." />
-                <SummaryCard title="Follow-up" copy="Friendly nudge sent. Sequence stops when the lead replies." />
+                <SummaryCard title="Evening inquiry" copy="New information organized and routed to the right workflow." />
+                <SummaryCard title="Calendar booking" copy="Reminder prepared and scheduled." />
+                <SummaryCard title="Follow-through" copy="Routine follow-up handled, with human review when needed." />
               </div>
             </div>
           </div>
