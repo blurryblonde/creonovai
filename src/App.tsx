@@ -57,11 +57,7 @@ export default function App() {
           >
             <LogoMark />
             <div className="text-left">
-              <div className="tracking-[0.28em] text-xs opacity-80">CREO NOVAI</div>
-              <div className="text-sm font-semibold leading-tight">AI assistants & business automation</div>
-              <div className="text-xs opacity-70 leading-tight">
-                More time for business. More time for life.
-              </div>
+              <div className="tracking-[0.28em] text-sm font-semibold">CREO NOVAI</div>
             </div>
           </button>
 
@@ -135,7 +131,7 @@ export default function App() {
             <div className="text-sm tracking-[0.25em] opacity-80">CREO NOVAI</div>
           </div>
           <div className="text-sm opacity-80 text-slate-800 dark:text-slate-200 text-center">
-            Creo Novai · More time for business. More time for life. · Truckee, CA · hello@creonovai.com
+            Truckee, CA · hello@creonovai.com
           </div>
         </div>
       </footer>
@@ -152,16 +148,6 @@ function HomePage({ onReview }: { onReview: () => void }) {
       {/* Hero */}
       <section className="mx-auto max-w-7xl px-6 pt-10 pb-8">
         <div className="flex flex-col gap-6">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55 }}
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm"
-          >
-            <Sparkles className="h-4 w-4" />
-            More time for business. More time for life.
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -599,16 +585,8 @@ function GlobalStyles() {
           transparent 60%);
         transition: opacity 220ms ease;
         opacity: 0.85;
-        mix-blend-mode: soft-light;
+        mix-blend-mode: normal;
       }
-      .dark .cursor-glow {
-        background: radial-gradient(680px 680px at var(--x) var(--y),
-          rgba(56,189,248,0.18),
-          rgba(167,139,250,0.10),
-          transparent 60%);
-        opacity: 0.9;
-      }
-
       @keyframes marquee {
         0% { transform: translateX(0%); }
         100% { transform: translateX(-50%); }
@@ -634,7 +612,7 @@ function GlobalStyles() {
 
       .lava {
         background-size: 240% 240%;
-        animation: pan 26s ease-in-out infinite, hue 40s linear infinite;
+        animation: pan 26s ease-in-out infinite;
       }
 
       .floaty { animation: floaty 10s ease-in-out infinite; }
