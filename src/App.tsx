@@ -57,7 +57,7 @@ export default function App() {
           >
             <LogoMark />
             <div className="text-left">
-              <div className="tracking-[0.28em] text-sm font-semibold">creo Novai</div>
+              <div className="tracking-[0.28em] text-sm font-semibold">CREO NOVAI</div>
             </div>
           </button>
 
