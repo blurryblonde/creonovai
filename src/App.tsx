@@ -217,9 +217,9 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
               Your business has better things to do.
             </h2>
             <div className="mt-5 grid md:grid-cols-3 gap-3">
-              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The 8pm inquiry" copy="Repetitive admin pulls you away from customers, growth and the work only you can do." />
-              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The job-site miss" copy="Important details end up scattered across inboxes, spreadsheets and messages." />
-              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The one-and-done" copy="The little tasks pile up: reminders, updates, follow-ups and the same steps repeated every week." />
+              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The repetitive task" copy="Repetitive admin pulls you away from customers, growth and the work only you can do." />
+              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The scattered details" copy="Important details end up scattered across inboxes, spreadsheets and messages." />
+              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The endless to-do list" copy="The little tasks pile up: reminders, updates, follow-ups and the same steps repeated every week." />
             </div>
           </GlassCard>
 
@@ -261,7 +261,7 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
               />
               <OfferCard
                 icon={<LineChart className="h-5 w-5" />}
-                title="Lead tracker"
+                title="Workflow tracker"
                 copy="Keep records, updates and recurring admin organized without constant manual upkeep."
               />
             </div>
@@ -314,7 +314,7 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
               </label>
               <label className="block text-sm md:col-span-2">
                 <span className="mb-2 block opacity-80">Which tasks take up more time than they should?</span>
-                <textarea name="leadGaps" rows={4} required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300 resize-y" />
+                <textarea name="timeConsumingTasks" rows={4} required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300 resize-y" />
               </label>
               <div className="md:col-span-2">
                 <MagneticButton className="bg-black text-white dark:bg-white dark:text-black">
@@ -422,7 +422,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
                 “Your recurring updates are organized, follow-ups are prepared and routine tasks are moving. Items needing your attention are clearly flagged.”
               </div>
               <div className="mt-3">
-                <Waveform slow text="This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent." />
+                <Waveform slow text="Routine tasks organized, follow-ups prepared and workflows moving. Items needing your attention are clearly flagged." />
               </div>
             </div>
 
@@ -430,8 +430,8 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
               <div className="text-xs uppercase tracking-wider opacity-70">Recent activity</div>
               <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
                 {[
-                  ["New inquiry", "Request captured and organized"],
-                  ["Booking", "Reminder scheduled"],
+                  ["New task", "Request captured and organized"],
+                  ["Task update", "Reminder scheduled"],
                   ["Follow-through", "Follow-through prepared for review"],
                 ].map(([a, b]) => (
                   <div key={a} className="flex items-center justify-between gap-3">
@@ -507,7 +507,7 @@ function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: 
                   “Your recurring updates are organized, follow-ups are prepared and routine tasks are moving. Items needing your attention are clearly flagged.”
                 </div>
                 <div className="mt-3">
-                  <Waveform slow blue text="This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent." />
+                  <Waveform slow blue text="Routine tasks organized, follow-ups prepared and workflows moving. Items needing your attention are clearly flagged." />
                 </div>
               </div>
             </div>
@@ -990,7 +990,7 @@ function GlassCard({ children, className = "" }: { children: React.ReactNode; cl
 --------------------------------------------- */
 function MarqueeLine() {
   const text =
-    "INSTANT REPLY · AUTO-BOOKING · FOLLOW-UP · NO MISSED LEADS · ";
+    AI ASSISTANTS · AUTOMATED WORKFLOWS · LESS BUSYWORK · MORE TIME TO LIVE · ;
   return (
     <div className="relative z-10 border-y border-white/25 dark:border-white/10 bg-white/45 dark:bg-white/[0.05] backdrop-blur overflow-hidden">
       <div className="whitespace-nowrap flex">
@@ -1056,7 +1056,7 @@ function Waveform({
 }) {
   const say =
     text ??
-    "Today I captured 14 inquiries, qualified 6, booked 3 calls, and sent follow-ups with summaries.";
+    "Routine tasks organized, follow-ups prepared and workflows moving. Items needing your attention are clearly flagged.";
 
   // fewer, chunkier bars feels more like the ChatGPT call capsule
   const bars = useMemo(() => new Array(16).fill(0).map((_, i) => i), []);
@@ -1082,7 +1082,7 @@ function Waveform({
       for (let i = 0; i < w.length; i++) h = (h * 31 + w.charCodeAt(i)) >>> 0;
       const base = 0.55 + ((h % 100) / 100) * 0.45; // 0.55..1.0
       const emph =
-        /(\d)/.test(w) || /(captured|qualified|booked|follow)/i.test(w) ? 1.15 : 1.0;
+        /(\d)/.test(w) || /(organized|prepared|workflow|attention)/i.test(w) ? 1.15 : 1.0;
       return clamp(base * emph, 0.35, 1.25);
     };
 
