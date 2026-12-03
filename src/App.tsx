@@ -143,6 +143,29 @@ export default function App() {
    HOME PAGE
 --------------------------------------------- */
 function HomePage({ onReview }: { onReview: () => void }) {
+  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const handleInquirySubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setFormStatus("sending");
+    const formData = new FormData(event.currentTarget);
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/creonovai@gmail.com", {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+      const result = await response.json();
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error("Submission failed");
+      }
+      setFormStatus("success");
+      event.currentTarget.reset();
+    } catch {
+      setFormStatus("error");
+    }
+  };
+
   return (
     <>
       {/* Hero */}
@@ -282,9 +305,15 @@ function HomePage({ onReview }: { onReview: () => void }) {
               </div>
             </div>
 
+            {formStatus === "success" ? (
+              <div role="status" className="mt-6 rounded-2xl border border-emerald-400/40 bg-emerald-50/80 dark:bg-emerald-400/10 p-6">
+                <div className="text-lg font-semibold">Thank you for reaching out.</div>
+                <p className="mt-1 text-sm text-slate-800/85 dark:text-slate-100/80">Your message has been sent. We’ll be in touch soon.</p>
+                <button type="button" onClick={() => setFormStatus("idle")} className="mt-4 text-sm underline">Send another inquiry</button>
+              </div>
+            ) : (
             <form
-              action="https://formsubmit.co/creonovai@gmail.com"
-              method="POST"
+              onSubmit={handleInquirySubmit}
               className="mt-6 grid md:grid-cols-2 gap-4"
             >
               <input type="hidden" name="_subject" value="New Creo Novai website inquiry" />
@@ -312,11 +341,13 @@ function HomePage({ onReview }: { onReview: () => void }) {
               </label>
               <div className="md:col-span-2">
                 <MagneticButton type="submit" className="bg-black text-white dark:bg-white dark:text-black">
-                  Send it <ArrowRight className="h-4 w-4" />
+                  {formStatus === "sending" ? "Sending..." : "Send it"} <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
-                <p className="mt-2 text-xs opacity-65">Your inquiry will be sent to our inbox. The first submission may require email verification.</p>
+                {formStatus === "error" && <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-300">We couldn’t send your message. Please try again or book a time to talk.</p>}
+                <p className="mt-2 text-xs opacity-65">Your inquiry goes directly to our inbox.</p>
               </div>
             </form>
+            )}
           </GlassCard>
         </div>
 
