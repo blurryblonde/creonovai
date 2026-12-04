@@ -240,10 +240,10 @@ function HomePage({ onReview }: { onReview: () => void }) {
           <GlassCard className="p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">The real return</div>
             <h3 className="mt-1 text-xl font-semibold">
-              An extra set of hands, without another person to manage
+              Your time.
             </h3>
             <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
-              Your assistant can organize incoming requests, prepare follow-ups, update connected tools and keep routine work moving — while you stay in control.
+              Your AI assistant handles repetitive tasks, organizes incoming requests, prepares follow-ups and keeps workflows moving — giving you more time to focus on the work, people and opportunities that matter.
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
