@@ -200,7 +200,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            AI assistants and automated workflows that take repetitive work off your team's plate — so you can focus on customers, growth and the work that matters.
+            Imagine having a capable assistant ready whenever your business needs it — handling routine requests, keeping tasks moving and bringing you in only when a human decision matters. We build AI assistants and connected workflows that give you time, breathing room and freedom to focus on what matters.
           </motion.p>
 
           <motion.div
@@ -240,10 +240,10 @@ function HomePage({ onReview }: { onReview: () => void }) {
           <GlassCard className="p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">The real return</div>
             <h3 className="mt-1 text-xl font-semibold">
-              Make more room for the work that matters
+              An extra set of hands, without another person to manage
             </h3>
             <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
-              Practical AI systems reduce busywork and help your team do more with less friction.
+              Your assistant can organize incoming requests, prepare follow-ups, update connected tools and keep routine work moving — while you stay in control.
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
@@ -299,9 +299,9 @@ function HomePage({ onReview }: { onReview: () => void }) {
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm">
                   Designed around your business
                 </div>
-                <h3 className="mt-3 text-3xl font-semibold">Let's make your day-to-day work easier.</h3>
+                <h3 className="mt-3 text-3xl font-semibold">Ready for more breathing room?</h3>
                 <p className="mt-1 text-slate-800/85 dark:text-slate-100/80">
-                  Tell us a little about your business and the tasks or processes you'd love to spend less time managing.
+                  Tell us what keeps pulling you away from the work you actually want to do.
                 </p>
               </div>
             </div>
@@ -345,7 +345,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
                   {formStatus === "sending" ? "Sending..." : "Send it"} <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
                 {formStatus === "error" && <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-300">We couldn’t send your message. Please try again or book a time to talk.</p>}
-                <p className="mt-2 text-xs opacity-65">Your inquiry goes directly to our inbox.</p>
+                <p className="mt-2 text-xs opacity-65">Tell us what you'd hand off to an AI assistant.</p>
               </div>
             </form>
             )}
@@ -355,7 +355,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
         {/* Final CTA */}
         <div className="mt-8 rounded-3xl border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <div className="text-xl font-semibold">Spend less time managing work. More time moving forward.</div>
+            <div className="text-xl font-semibold">Your business keeps moving. You get more room to live.</div>
           </div>
           <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
             Explore the workflow <ArrowRight className="h-4 w-4" />
@@ -387,9 +387,9 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
       <div className="mt-5">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <div className="text-sm uppercase tracking-wider opacity-70">A look inside an automated workflow</div>
+            <div className="text-sm uppercase tracking-wider opacity-70">A look at your AI assistant in action</div>
             <h1 className="mt-1 text-3xl md:text-4xl font-semibold leading-tight">
-              Less busywork. <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">More momentum.</span>
+              Your assistant is ready. <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">Your time is yours.</span>
             </h1>
           </div>
           <div className="text-xs opacity-65">Illustrative example · not live client data</div>
@@ -399,7 +399,7 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
           <div className="p-5 md:p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between gap-3">
             <div>
               <div className="text-sm font-semibold">Workflow overview</div>
-              <div className="text-xs opacity-75">One connected system, handling routine work in the background</div>
+              <div className="text-xs opacity-75">Ask for help. Let your assistant handle the repeatable work.</div>
             </div>
             <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
@@ -439,13 +439,21 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
               </div>
 
               <div className="md:col-span-2 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-                <div className="text-xs uppercase tracking-wider opacity-70">Assistant summary</div>
-                <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
-                  Routine work is handled. Your team gets a clear summary and only steps in when a human decision is needed.
-                </p>
-                <div className="mt-4 rounded-xl border border-sky-400/20 bg-sky-400/10 p-3">
-                  <div className="text-xs opacity-70">Needs your attention</div>
-                  <div className="mt-1 text-sm font-semibold">1 item flagged for review</div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="text-xs uppercase tracking-wider opacity-70">Your AI assistant</div>
+                  <div className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Available</div>
+                </div>
+                <div className="mt-3 space-y-3 text-sm">
+                  <div className="ml-5 rounded-2xl rounded-tr-sm bg-sky-400/15 p-3 text-slate-800 dark:text-slate-100">
+                    Can you organize today's new inquiries and prepare follow-ups?
+                  </div>
+                  <div className="mr-5 rounded-2xl rounded-tl-sm border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.06] p-3 text-slate-800/85 dark:text-slate-100/80">
+                    On it. I've sorted the new inquiries, updated your tracker and drafted follow-ups for your review.
+                  </div>
+                </div>
+                <div className="mt-3 rounded-xl border border-sky-400/20 bg-sky-400/10 p-3">
+                  <div className="text-xs opacity-70">Your time, protected</div>
+                  <div className="mt-1 text-sm font-semibold">Routine work handled. You stay in control.</div>
                 </div>
               </div>
             </div>
@@ -462,14 +470,14 @@ function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => vo
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <div className="text-sm uppercase tracking-wider opacity-70">What you're seeing</div>
-            <h2 className="mt-1 text-2xl font-semibold">AI handles the routine. Your team stays in control.</h2>
+            <h2 className="mt-1 text-2xl font-semibold">An extra set of hands, whenever you need them.</h2>
           </div>
-          <p className="max-w-md text-sm text-slate-800/80 dark:text-slate-100/75">A simple example of how connected tools can take repetitive steps off your team's plate.</p>
+          <p className="max-w-md text-sm text-slate-800/80 dark:text-slate-100/75">Give your assistant a task in plain language. It coordinates the steps behind the scenes and brings you the result.</p>
         </div>
         <div className="mt-4 grid md:grid-cols-3 gap-3">
-          <SceneRow icon={<Zap className="h-5 w-5" />} title="Capture" copy="New requests and information are collected automatically." />
-          <SceneRow icon={<Workflow className="h-5 w-5" />} title="Connect" copy="Your tools share information and keep routine steps moving." />
-          <SceneRow icon={<LineChart className="h-5 w-5" />} title="Follow through" copy="Updates are prepared and anything needing a person is flagged." />
+          <SceneRow icon={<Zap className="h-5 w-5" />} title="Capture" copy="Your assistant receives requests and gathers the details." />
+          <SceneRow icon={<Workflow className="h-5 w-5" />} title="Connect" copy="It updates your CRM, calendar and other connected tools." />
+          <SceneRow icon={<LineChart className="h-5 w-5" />} title="Follow through" copy="It prepares follow-ups and flags decisions for your approval." />
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
