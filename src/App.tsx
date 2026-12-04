@@ -3,11 +3,13 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import {
   ArrowRight,
-  CheckCircle2,
   ChevronLeft,
+  ClipboardList,
+  Inbox,
   LineChart,
   Moon,
   Play,
+  RefreshCw,
   Sparkles,
   Sun,
   Workflow,
@@ -44,7 +46,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden bg-white text-slate-950 dark:bg-[#070A12] dark:text-slate-50">
+    <div className="min-h-screen relative overflow-hidden bg-[#fff7eb] text-slate-950 dark:bg-[#070A12] dark:text-slate-50">
       <GlobalStyles />
       <LavaAura />
 
@@ -58,11 +60,7 @@ export default function App() {
           >
             <LogoMark />
             <div className="text-left">
-              <div className="tracking-[0.28em] text-xs opacity-80">CREO NOVAI</div>
-              <div className="text-sm font-semibold leading-tight">AI Strategy Architect</div>
-              <div className="text-xs opacity-70 leading-tight">
-                Lead response systems for Tahoe service businesses
-              </div>
+              <div className="tracking-[0.28em] text-sm font-semibold">CREO NOVAI</div>
             </div>
           </button>
 
@@ -111,7 +109,7 @@ export default function App() {
             transition={{ duration: 0.45 }}
             className="relative z-10"
           >
-            <HomePage onDemo={() => setPage("demo")} onReview={scrollToForm} />
+            <HomePage onReview={scrollToForm} />
           </motion.main>
         )}
 
@@ -136,7 +134,7 @@ export default function App() {
             <div className="text-sm tracking-[0.25em] opacity-80">CREO NOVAI</div>
           </div>
           <div className="text-sm opacity-80 text-slate-800 dark:text-slate-200 text-center">
-            Creo Novai · Lead response systems for Tahoe service businesses · Truckee, CA · hello@creonovai.com
+            You focus on the big picture. Your assistant handles the details.
           </div>
         </div>
       </footer>
@@ -147,7 +145,31 @@ export default function App() {
 /* ---------------------------------------------
    HOME PAGE
 --------------------------------------------- */
-function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => void }) {
+function HomePage({ onReview }: { onReview: () => void }) {
+  const [formStatus, setFormStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const handleInquirySubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setFormStatus("sending");
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/creonovai@gmail.com", {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+      });
+      const result = await response.json();
+      if (!response.ok || result.success === "false" || result.success === false) {
+        throw new Error("Submission failed");
+      }
+      setFormStatus("success");
+      form.reset();
+    } catch {
+      setFormStatus("error");
+    }
+  };
+
   return (
     <>
       {/* Hero */}
@@ -157,21 +179,21 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55 }}
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/50 dark:border-white/12 bg-white/75 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm"
           >
             <Sparkles className="h-4 w-4" />
-            Lead response systems for Tahoe service businesses
+            AI assistants & workflow automation
           </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.05, duration: 0.65 }}
             className="text-5xl md:text-6xl font-semibold leading-[1.02]"
           >
-            Every lead answered in 60 seconds.{" "}
-            <span className="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
-              Even at 9pm.
+            Intelligence that
+            <br />
+            <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
+              Works for You.
             </span>
           </motion.h1>
 
@@ -181,7 +203,7 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            Tahoe service businesses lose jobs to whoever replies first. We set up a system that instantly answers every inquiry, books the call on your calendar, and follows up until they reply. You just show up to the jobs.
+            Imagine having a capable assistant ready whenever your business needs it — handling routine requests, keeping tasks moving and bringing you in only when a human decision matters. We build AI assistants and connected workflows that give you time, breathing room and freedom to focus on what matters.
           </motion.p>
 
           <motion.div
@@ -191,10 +213,10 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
             className="flex flex-wrap gap-3 items-center"
           >
             <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              See it reply to you <ArrowRight className="h-4 w-4" />
+              See what AI can do <ArrowRight className="h-4 w-4" />
             </MagneticButton>
             <a href={CALENDLY} target="_blank" rel="noreferrer" className="text-sm underline opacity-80 hover:opacity-100">
-              or book a 15-minute call
+              or book a time to talk
             </a>
           </motion.div>
         </div>
@@ -203,66 +225,65 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
       {/* Ticker */}
       <MarqueeLine />
 
-      {/* Dashboard Preview */}
-      <section className="mx-auto max-w-7xl px-6 pb-10 pt-6">
-        <DashboardPreview onReview={onReview} onDemo={onDemo} />
-      </section>
-
-      {/* Problem + founding offer */}
+      {/* Problem + value */}
       <section className="mx-auto max-w-7xl px-6 pb-16">
         <div className="grid lg:grid-cols-3 gap-6">
           <GlassCard className="lg:col-span-2 p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">The problem</div>
             <h2 className="text-2xl font-semibold mt-1">
-              You're not short on leads. You're slow to answer them.
+              It’s the little things that add up.
             </h2>
-            <div className="mt-5 grid md:grid-cols-3 gap-3">
-              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The 8pm inquiry" copy="Someone fills out your form after dinner. You reply at 10am. They already booked someone else." />
-              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The job-site miss" copy="You can't answer the phone with your hands full. Half of those callers never leave a message." />
-              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The one-and-done" copy="You reply once, they go quiet, and the lead dies. Most jobs are won on the second or third follow-up." />
+            <p className="mt-2 max-w-2xl text-sm text-slate-800/85 dark:text-slate-100/80">
+              Running a business comes with a thousand small tasks. When they all need your attention, the work that actually moves your business forward gets pushed aside.
+            </p>
+            <div className="mt-5 grid md:grid-cols-2 gap-3">
+              <MiniOutcome icon={<Inbox className="h-4 w-4" />} title="Missed opportunities" copy="Inquiries go unanswered, leads get forgotten and follow-ups fall through the cracks." />
+              <MiniOutcome icon={<ClipboardList className="h-4 w-4" />} title="Endless admin" copy="Scheduling, data entry, emails and repetitive tasks eat into your day." />
+              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="Disconnected tools" copy="You’re constantly switching between apps, copying information and trying to keep everything organized." />
+              <MiniOutcome icon={<RefreshCw className="h-4 w-4" />} title="The never-ending to-do list" copy="Small tasks keep piling up, leaving less time for customers, growth and the work you actually want to do." />
             </div>
           </GlassCard>
 
           <GlassCard className="p-6">
-            <div className="text-sm uppercase tracking-wider opacity-70">Founding client offer</div>
+            <div className="text-sm uppercase tracking-wider opacity-70">The real return</div>
             <h3 className="mt-1 text-xl font-semibold">
-              First 3 Tahoe businesses: setup for $500 (normally $1,500)
+              Your time.
             </h3>
             <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
-              In exchange, we ask for honest feedback and a short testimonial once it's working. Then $300/month for the first 3 months.
+              Your AI assistant handles repetitive tasks, organizes incoming requests, prepares follow-ups and keeps workflows moving — giving you more time to focus on the work, people and opportunities that matter.
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
-                See it reply to you <ArrowRight className="h-4 w-4" />
+                Explore the workflow <ArrowRight className="h-4 w-4" />
               </MagneticButton>
             </div>
           </GlassCard>
         </div>
 
-        {/* What we set up + process */}
+        {/* Where we make an impact + process */}
         <div className="mt-10 grid lg:grid-cols-3 gap-6">
           <GlassCard className="lg:col-span-2 p-6">
-            <div className="text-sm uppercase tracking-wider opacity-70">What we set up</div>
+            <div className="text-sm uppercase tracking-wider opacity-70">Four ways we create value</div>
             <div className="mt-5 grid md:grid-cols-2 gap-4">
               <OfferCard
                 icon={<Zap className="h-5 w-5" />}
-                title="Instant reply"
-                copy="Every form, DM or missed call gets a personal text and email within 60 seconds, 24/7."
+                title="Get your time back"
+                copy="Automate repetitive admin, follow-ups, scheduling, data entry and everyday tasks."
               />
               <OfferCard
                 icon={<Workflow className="h-5 w-5" />}
-                title="Auto-booking"
-                copy="The reply includes your booking link. Calls land on your calendar with reminders."
+                title="Reduce operating costs"
+                copy="Reduce manual workload, unnecessary processes and the time spent switching between tools."
               />
               <OfferCard
                 icon={<Sparkles className="h-5 w-5" />}
-                title="Follow-up"
-                copy="Leads who don't book get 3–5 friendly nudges over 10 days, and the nudges stop the moment they reply."
+                title="Create more opportunities"
+                copy="Improve customer follow-through, streamline marketing and help your business capture opportunities."
               />
               <OfferCard
                 icon={<LineChart className="h-5 w-5" />}
-                title="Lead tracker"
-                copy="Every inquiry in one simple list, so nothing lives in your texts or your head."
+                title="Work smarter"
+                copy="Connect your tools, build intelligent assistants and create systems that work together."
               />
             </div>
           </GlassCard>
@@ -270,32 +291,42 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
           <GlassCard className="p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">How it works</div>
             <div className="mt-4 space-y-4 text-sm text-slate-800/85 dark:text-slate-100/80">
-              <StepLine n="01" title="15-minute call" copy="We find where leads are slipping through." />
-              <StepLine n="02" title="Built in 7 days" copy="Set up and tested on your real forms and calendar." />
-              <StepLine n="03" title="We run it" copy="Monthly check-in and a one-page report on leads, reply time and bookings." />
+              <StepLine n="01" title="Understand your workflow" copy="We find the tasks slowing your team down." />
+              <StepLine n="02" title="Design the right system" copy="We design around your goals and existing tools." />
+              <StepLine n="03" title="Launch and refine" copy="We test, refine and improve the system with you." />
             </div>
           </GlassCard>
         </div>
 
-        {/* Try it yourself */}
+        {/* Send an inquiry */}
         <div className="mt-12" id="try-it-form">
           <GlassCard className="p-6 md:p-8">
             <div className="flex items-end justify-between gap-3 flex-wrap">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur px-3 py-1.5 text-xs shadow-sm">
-                  Try it yourself
+                  Designed around your business
                 </div>
-                <h3 className="mt-3 text-3xl font-semibold">Fill this out. Check your phone.</h3>
+                <h3 className="mt-3 text-3xl font-semibold">Ready for more breathing room?</h3>
                 <p className="mt-1 text-slate-800/85 dark:text-slate-100/80">
-                  This form runs on the exact system we'd build for you. Watch how fast the reply comes in.
+                  Tell us what keeps pulling you away from the work you actually want to do.
                 </p>
               </div>
             </div>
 
+            {formStatus === "success" ? (
+              <div role="status" className="mt-6 rounded-2xl border border-emerald-400/40 bg-emerald-50/80 dark:bg-emerald-400/10 p-6">
+                <div className="text-lg font-semibold">Thank you for reaching out.</div>
+                <p className="mt-1 text-sm text-slate-800/85 dark:text-slate-100/80">Your message has been sent. We’ll be in touch soon.</p>
+                <button type="button" onClick={() => setFormStatus("idle")} className="mt-4 text-sm underline">Send another inquiry</button>
+              </div>
+            ) : (
             <form
+              onSubmit={handleInquirySubmit}
               className="mt-6 grid md:grid-cols-2 gap-4"
-              onSubmit={(event) => event.preventDefault()}
             >
+              <input type="hidden" name="_subject" value="New Creo Novai website inquiry" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
               <label className="block text-sm">
                 <span className="mb-2 block opacity-80">Name</span>
                 <input name="name" type="text" autoComplete="name" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
@@ -313,26 +344,28 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
                 <input name="business" type="text" autoComplete="organization" required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300" />
               </label>
               <label className="block text-sm md:col-span-2">
-                <span className="mb-2 block opacity-80">Where do leads slip through right now?</span>
-                <textarea name="leadGaps" rows={4} required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300 resize-y" />
+                <span className="mb-2 block opacity-80">What takes up too much time in your business right now?</span>
+                <textarea name="timeConsumingTasks" rows={4} required className="w-full rounded-2xl border border-slate-300/80 dark:border-white/25 bg-white dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/75 backdrop-blur px-4 py-3 outline-none focus:ring-2 focus:ring-sky-400/60 focus:border-sky-400 dark:focus:border-sky-300 resize-y" />
               </label>
               <div className="md:col-span-2">
-                <MagneticButton className="bg-black text-white dark:bg-white dark:text-black">
-                  Send it <ArrowRight className="h-4 w-4" />
+                <MagneticButton type="submit" className="bg-black text-white dark:bg-white dark:text-black">
+                  {formStatus === "sending" ? "Sending..." : "Send it"} <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
-                <p className="mt-2 text-xs opacity-65">Demo form only — submissions aren't connected yet.</p>
+                {formStatus === "error" && <p role="alert" className="mt-2 text-sm text-red-600 dark:text-red-300">We couldn’t send your message. Please try again or book a time to talk.</p>}
+                <p className="mt-2 text-xs opacity-65">Tell us what you'd hand off to an AI assistant.</p>
               </div>
             </form>
+            )}
           </GlassCard>
         </div>
 
         {/* Final CTA */}
         <div className="mt-8 rounded-3xl border border-white/35 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <div>
-            <div className="text-xl font-semibold">Stop losing jobs to slow replies.</div>
+            <div className="text-xl font-semibold">Your business keeps moving. You get more room to live.</div>
           </div>
           <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-            See it reply to you <ArrowRight className="h-4 w-4" />
+            Explore the workflow <ArrowRight className="h-4 w-4" />
           </MagneticButton>
         </div>
       </section>
@@ -347,228 +380,158 @@ function HomePage({ onDemo, onReview }: { onDemo: () => void; onReview: () => vo
    DEMO PAGE
 --------------------------------------------- */
 function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => void }) {
+  const [activeTab, setActiveTab] = useState("Overview");
+  const [message, setMessage] = useState("");
+  const [sentMessages, setSentMessages] = useState<string[]>([]);
+  const [showAllActivity, setShowAllActivity] = useState(false);
+
+  const navItems = [
+    { label: "Overview", icon: <LineChart className="h-4 w-4" /> },
+    { label: "Inbox", icon: <Inbox className="h-4 w-4" />, count: "3" },
+    { label: "Follow-ups", icon: <RefreshCw className="h-4 w-4" />, count: "2" },
+    { label: "Workflows", icon: <Workflow className="h-4 w-4" /> },
+    { label: "Activity", icon: <ClipboardList className="h-4 w-4" /> },
+  ];
+
+  const activities = [
+    ["09:42 AM", "New inquiry organized", "Lead details captured and added to the sample pipeline.", "green"],
+    ["09:18 AM", "Follow-up drafted", "A response is ready for your review before sending.", "blue"],
+    ["Yesterday", "Calendar request received", "Meeting details collected and awaiting confirmation.", "orange"],
+  ];
+
+  const sendMessage = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const clean = message.trim();
+    if (!clean) return;
+    setSentMessages((items) => [...items, clean]);
+    setMessage("");
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-10 pb-16">
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <GhostPill onClick={onBack} icon={<ChevronLeft className="h-4 w-4" />}>
-          Back
-        </GhostPill>
-        <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-          See it reply to you <ArrowRight className="h-4 w-4" />
-        </MagneticButton>
+    <div className="mx-auto max-w-[1440px] px-4 md:px-6 pt-5 pb-16">
+      <div className="mb-4 flex items-center justify-between">
+        <button onClick={onBack} className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-950 transition">
+          <ChevronLeft className="h-4 w-4" /> Back to Creo
+        </button>
+        <span className="text-xs text-slate-500">Interactive product preview · sample data</span>
       </div>
 
-      <div className="mt-6 grid lg:grid-cols-2 gap-6 items-start">
-        <GlassCard className="p-7">
-          <div className="text-sm uppercase tracking-wider opacity-70">Demo narrative</div>
-          <h1 className="mt-2 text-4xl font-semibold leading-tight">
-            This is what your operation looks like{" "}
-            <span className="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 bg-clip-text text-transparent">
-              after
-            </span>{" "}
-            Creo Novai.
-          </h1>
-          <p className="mt-3 text-slate-800/85 dark:text-slate-100/80">
-            An inquiry comes in, a personal reply goes out, booking happens, and every next step is tracked automatically.
-          </p>
-
-          <div className="mt-6 space-y-3">
-            <SceneRow
-              icon={<Zap className="h-5 w-5" />}
-              title="Scene 1 — Intake turns into intent"
-              copy="A form, DM, or missed-call inquiry is captured, tagged, and routed based on priority."
-            />
-            <SceneRow
-              icon={<Workflow className="h-5 w-5" />}
-              title="Scene 2 — The first reply goes out"
-              copy="A personal text and email arrive within 60 seconds, with a link to book a time."
-            />
-            <SceneRow
-              icon={<LineChart className="h-5 w-5" />}
-              title="Scene 3 — Every next step is visible"
-              copy="See response time, booked value, conversion, and next actions in one simple view."
-            />
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              See it reply to you <ArrowRight className="h-4 w-4" />
-            </MagneticButton>
-          </div>
-        </GlassCard>
-
-        <GlassCard className="p-0 overflow-hidden">
-          <div className="p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
-            <div>
-              <div className="text-sm font-semibold">Example workflow</div>
-              <div className="text-xs opacity-75">Lead response + booking</div>
-            </div>
-            <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
-              <span className="inline-block h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
-              Example
-            </div>
-          </div>
-
-          <div className="p-6 space-y-4">
-            <div className="grid grid-cols-3 gap-3">
-              <Metric label="New inquiries" value="14" accent="blue" />
-              <Metric label="Calls booked" value="6" accent="blue" />
-              <Metric label="Follow-ups" value="9" accent="blue" />
-            </div>
-
-            <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Assistant summary</div>
-              <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                “This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent.”
+      <div className="overflow-hidden rounded-[28px] border border-[#e8e2d7] bg-[#fffdf9] text-[#26343a] shadow-[0_28px_90px_rgba(54,45,30,0.12)]">
+        <div className="flex min-h-[760px] flex-col md:flex-row">
+          <aside className="w-full border-b border-[#eee8de] bg-[#fbf7ef] p-4 md:w-[228px] md:border-b-0 md:border-r md:p-5">
+            <div className="flex items-center gap-3 px-1">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#263b3d] text-[#fff7eb] shadow-sm">
+                <Sparkles className="h-5 w-5" />
               </div>
-              <div className="mt-3">
-                <Waveform slow text="This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent." />
+              <div>
+                <div className="text-[15px] font-bold tracking-[0.22em]">NOVAI</div>
+                <div className="text-[10px] uppercase tracking-[0.16em] text-[#8b918b]">by Creo</div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Recent activity</div>
-              <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
-                {[
-                  ["New inquiry", "Personal reply sent in 42 seconds"],
-                  ["Booking", "Consultation added to calendar"],
-                  ["Follow-up", "Friendly reminder sent"],
-                ].map(([a, b]) => (
-                  <div key={a} className="flex items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2">
-                      <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
-                      <span className="font-medium">{a}</span>
+            <div className="mt-8 hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9b9a90] md:block">Workspace</div>
+            <nav className="mt-3 flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
+              {navItems.map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => setActiveTab(item.label)}
+                  className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition md:w-full ${activeTab === item.label ? "bg-white font-semibold text-[#263b3d] shadow-[0_2px_10px_rgba(50,45,35,0.06)]" : "text-[#747b78] hover:bg-white/70 hover:text-[#263b3d]"}`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                  {item.count && <span className="ml-auto rounded-full bg-[#f4e7d5] px-2 py-0.5 text-[10px] font-semibold text-[#9b6b35]">{item.count}</span>}
+                </button>
+              ))}
+            </nav>
+
+            <div className="mt-8 hidden rounded-2xl border border-[#e9e1d4] bg-white/70 p-3 md:block">
+              <div className="flex items-center gap-2 text-xs font-semibold"><span className="h-2 w-2 rounded-full bg-[#55ad82]" /> Assistant online</div>
+              <p className="mt-2 text-[11px] leading-relaxed text-[#858b86]">Your workspace is ready. NOVAI will flag anything that needs your attention.</p>
+            </div>
+
+            <div className="mt-8 hidden border-t border-[#e8e2d7] pt-4 md:block">
+              <button onClick={onReview} className="text-xs font-medium text-[#6c7772] hover:text-[#263b3d]">Talk to Creo <ArrowRight className="ml-1 inline h-3 w-3" /></button>
+            </div>
+          </aside>
+
+          <main className="min-w-0 flex-1 p-4 md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-medium text-[#99998f]">THURSDAY · YOUR WORKSPACE</div>
+                <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#26343a] md:text-[30px]">{activeTab === "Overview" ? "Good morning." : activeTab}</h1>
+                <p className="mt-1 text-sm text-[#858b86]">{activeTab === "Overview" ? "Here’s what’s moving in your business today." : `A clear view of your ${activeTab.toLowerCase()}.`}</p>
+              </div>
+              <div className="flex items-center gap-2 rounded-full border border-[#e8e5dc] bg-white px-3 py-2 text-xs text-[#68736e]">
+                <span className="h-2 w-2 rounded-full bg-[#55ad82]" /> All systems ready
+              </div>
+            </div>
+
+            {activeTab === "Overview" ? (
+              <>
+                <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-[#eee8de] bg-white p-4">
+                    <div className="text-xs text-[#8b918b]">Handled today</div><div className="mt-2 text-3xl font-semibold tracking-tight">12</div><div className="mt-1 text-[11px] text-[#55a17b]">Tasks organized</div>
+                  </div>
+                  <div className="rounded-2xl border border-[#eee8de] bg-white p-4">
+                    <div className="text-xs text-[#8b918b]">Your time protected</div><div className="mt-2 text-3xl font-semibold tracking-tight">2.4h</div><div className="mt-1 text-[11px] text-[#559fc0]">Estimated · sample</div>
+                  </div>
+                  <div className="rounded-2xl border border-[#eee8de] bg-white p-4">
+                    <div className="text-xs text-[#8b918b]">Needs your review</div><div className="mt-2 text-3xl font-semibold tracking-tight">3</div><div className="mt-1 text-[11px] text-[#c58a48]">You stay in control</div>
+                  </div>
+                </div>
+
+                <div className="mt-5 grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
+                  <section className="rounded-2xl border border-[#eee8de] bg-white p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div><h2 className="text-sm font-semibold">Today’s activity</h2><p className="mt-1 text-xs text-[#92968f]">A quiet pulse on what’s getting done</p></div>
+                      <button onClick={() => setActiveTab("Activity")} className="text-xs font-medium text-[#559fc0]">View all</button>
                     </div>
-                    <div className="opacity-75 text-right">{b}</div>
-                  </div>
-                ))}
+                    <div className="mt-5 space-y-4">
+                      {activities.slice(0, showAllActivity ? 3 : 2).map(([time, title, detail, tone]) => (
+                        <div key={title} className="flex gap-3">
+                          <div className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${tone === "green" ? "bg-[#55ad82]" : tone === "blue" ? "bg-[#75bddd]" : "bg-[#e5a45c]"}`} />
+                          <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-medium">{title}</div><div className="text-[10px] text-[#a0a198]">{time}</div></div><p className="mt-1 text-xs leading-relaxed text-[#8b918b]">{detail}</p></div>
+                        </div>
+                      ))}
+                    </div>
+                    <button onClick={() => setShowAllActivity((v) => !v)} className="mt-5 text-xs font-medium text-[#559fc0]">{showAllActivity ? "Show less" : "Show more activity"}</button>
+                  </section>
+
+                  <section className="rounded-2xl border border-[#eee8de] bg-[#f8f5ee] p-5">
+                    <div className="flex items-center justify-between"><div><h2 className="text-sm font-semibold">A note from NOVAI</h2><p className="mt-1 text-xs text-[#92968f]">Your assistant’s daily brief</p></div><Sparkles className="h-4 w-4 text-[#d9954d]" /></div>
+                    <div className="mt-5 rounded-xl border border-[#eee7dc] bg-white p-4">
+                      <p className="text-sm leading-relaxed text-[#58635f]">Your new inquiries have been sorted and two follow-ups are ready to review. One calendar request still needs your confirmation.</p>
+                      <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#559a76]"><span className="h-1.5 w-1.5 rounded-full bg-[#55ad82]" /> Nothing urgent is waiting.</div>
+                    </div>
+                    <button onClick={() => setActiveTab("Inbox")} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#263b3d]">Open your inbox <ArrowRight className="h-3 w-3" /></button>
+                  </section>
+                </div>
+              </>
+            ) : (
+              <section className="mt-7 rounded-2xl border border-[#eee8de] bg-white p-5">
+                <div className="flex items-center justify-between gap-3"><div><h2 className="text-sm font-semibold">{activeTab} at a glance</h2><p className="mt-1 text-xs text-[#92968f]">Example workspace content · not connected to live accounts</p></div><span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[10px] font-semibold text-[#4c9670]">Preview</span></div>
+                {activeTab === "Inbox" && <div className="mt-5 space-y-3">{[["Website inquiry","A new customer asked about your services.","Needs reply"],["Appointment request","A customer requested a time next week.","Review"],["New lead","Contact details captured from your website.","Organized"]].map(([title,desc,status]) => <div key={title} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#f0ece4] p-4"><div><div className="text-sm font-medium">{title}</div><div className="mt-1 text-xs text-[#8b918b]">{desc}</div></div><span className="rounded-full bg-[#f7efe3] px-3 py-1 text-[10px] text-[#a87842]">{status}</span></div>)}</div>}
+                {activeTab === "Follow-ups" && <div className="mt-5 space-y-3">{[["Reply to website inquiry","Draft prepared · awaiting your approval"],["Confirm appointment","Suggested response ready for review"]].map(([title,desc]) => <div key={title} className="flex items-center justify-between gap-3 rounded-xl border border-[#f0ece4] p-4"><div><div className="text-sm font-medium">{title}</div><div className="mt-1 text-xs text-[#8b918b]">{desc}</div></div><span className="text-xs font-medium text-[#559a76]">Review</span></div>)}</div>}
+                {activeTab === "Workflows" && <div className="mt-5 grid gap-3 sm:grid-cols-2">{[["Lead capture","Collect and organize incoming inquiries"],["Follow-up preparation","Prepare replies for your approval"],["Appointment requests","Gather details and flag conflicts"],["Daily business brief","Summarize what needs your attention"]].map(([title,desc]) => <div key={title} className="rounded-xl border border-[#f0ece4] p-4"><div className="flex items-center gap-2 text-sm font-medium"><Workflow className="h-4 w-4 text-[#559fc0]" />{title}</div><p className="mt-2 text-xs text-[#8b918b]">{desc}</p><div className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-[#559a76]">Example workflow</div></div>)}</div>}
+                {activeTab === "Activity" && <div className="mt-5 space-y-4">{activities.map(([time,title,detail]) => <div key={title} className="border-b border-[#f0ece4] pb-4"><div className="flex justify-between gap-3"><div className="text-sm font-medium">{title}</div><div className="text-[10px] text-[#a0a198]">{time}</div></div><p className="mt-1 text-xs text-[#8b918b]">{detail}</p></div>)}</div>}
+              </section>
+            )}
+
+            <section className="mt-5 rounded-2xl border border-[#e9e2d6] bg-white p-5">
+              <div className="flex items-center justify-between gap-3"><div><div className="flex items-center gap-2 text-sm font-semibold"><Sparkles className="h-4 w-4 text-[#d9954d]" /> Ask NOVAI</div><p className="mt-1 text-xs text-[#92968f]">Give your assistant a task in plain language.</p></div><span className="text-[10px] text-[#a0a198]">Preview mode</span></div>
+              <div className="mt-4 space-y-2">
+                <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-[#f6f2e9] p-3 text-xs leading-relaxed text-[#58635f]">I can help organize requests, prepare follow-ups and keep your workflows moving. What would you like me to take care of?</div>
+                {sentMessages.map((item, i) => <div key={i} className="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-[#e5f2f7] p-3 text-xs text-[#3e687a]">{item}</div>)}
+                {sentMessages.length > 0 && <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-[#f6f2e9] p-3 text-xs leading-relaxed text-[#58635f]">This is a visual preview, so I haven’t connected to your business tools or run that task yet. Once NOVAI is connected, this is where the real work will happen.</div>}
               </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Behind the scenes</div>
-              <p className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                Inquiry → instant reply → booking link → follow-up → lead tracker. Modular. Measurable.
-              </p>
-            </div>
-          </div>
-        </GlassCard>
-      </div>
-    </div>
-  );
-}
-
-/* ---------------------------------------------
-   DASHBOARD (blue left panel + tech HUD details)
---------------------------------------------- */
-/* ---------------------------------------------
-   DASHBOARD (blue left panel + tech HUD details)
---------------------------------------------- */
-function DashboardPreview({ onReview, onDemo }: { onReview: () => void; onDemo: () => void }) {
-  return (
-    <div className="relative">
-      <div className="grid lg:grid-cols-5 gap-6 items-stretch">
-        {/* LEFT */}
-        <div className="lg:col-span-2">
-          <GlassCard className="p-6 relative overflow-hidden">
-            <div className="absolute inset-0 pointer-events-none">
-              <div className="hud-grid absolute inset-0 opacity-50 dark:opacity-60" />
-              <div
-                className="absolute -top-24 -left-24 h-80 w-80 rounded-full blur-3xl opacity-60"
-                style={{
-                  background:
-                    "radial-gradient(closest-side, rgba(56,189,248,0.42), rgba(56,189,248,0) 70%)",
-                }}
-              />
-              <div
-                className="absolute bottom-[-7rem] right-[-6rem] h-80 w-80 rounded-full blur-3xl opacity-50"
-                style={{
-                  background:
-                    "radial-gradient(closest-side, rgba(99,102,241,0.35), rgba(99,102,241,0) 70%)",
-                }}
-              />
-            </div>
-
-            <div className="relative">
-              <div className="flex items-start justify-between gap-3">
-                <div>
-                  <div className="text-xs uppercase tracking-wider opacity-70">Example dashboard</div>
-                  <div className="mt-1 text-2xl font-semibold">Your week, at a glance</div>
-                </div>
-                <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
-                  <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
-                  Example
-                </div>
-              </div>
-
-              <div className="mt-5 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-                <div className="text-xs uppercase tracking-wider opacity-70">System summary</div>
-                <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                  “This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent.”
-                </div>
-                <div className="mt-3">
-                  <Waveform slow blue text="This week: 14 inquiries, every one answered in under a minute. 6 calls booked. 9 follow-ups sent." />
-                </div>
-              </div>
-            </div>
-          </GlassCard>
+              <form onSubmit={sendMessage} className="mt-4 flex gap-2">
+                <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Ask NOVAI to take care of something..." className="min-w-0 flex-1 rounded-xl border border-[#eae5db] bg-[#fffdf9] px-4 py-3 text-xs text-[#26343a] outline-none placeholder:text-[#a4a59d] focus:border-[#75bddd]" />
+                <button type="submit" className="inline-flex items-center justify-center rounded-xl bg-[#263b3d] px-4 text-sm font-medium text-white transition hover:bg-[#355052]">Send <ArrowRight className="ml-2 h-4 w-4" /></button>
+              </form>
+            </section>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#a0a198]"><span>NOVAI preview · sample information only</span><span>Actions require a connected assistant and approved integrations.</span></div>
+          </main>
         </div>
-
-        {/* RIGHT */}
-        <GlassCard className="lg:col-span-3 p-0 overflow-hidden">
-          <div className="p-5 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
-            <div>
-              <div className="text-sm font-semibold">Performance</div>
-              <div className="text-xs opacity-75">Lead activity, outcomes, and follow-through</div>
-            </div>
-            <div className="hidden sm:flex items-center gap-2 text-xs">
-              <Badge>Instant reply</Badge>
-              <Badge>Auto-booking</Badge>
-              <Badge>Follow-up</Badge>
-              <Badge>Analytics</Badge>
-            </div>
-          </div>
-
-          <div className="p-5 grid md:grid-cols-3 gap-4">
-            <Metric label="New inquiries" value="14" />
-            <Metric label="Calls booked" value="6" />
-            <Metric label="Follow-ups sent" value="9" />
-
-            <div className="md:col-span-2 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4 relative overflow-hidden">
-              <div className="hud-grid absolute inset-0 opacity-35 dark:opacity-50 pointer-events-none" />
-              <div className="text-xs uppercase tracking-wider opacity-70 relative">Flow</div>
-              <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80 relative">
-                Every inquiry gets a reply, a next step, and a place in your lead tracker.
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Top outcomes</div>
-              <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
-                {[
-                  ["Answered", "14"],
-                  ["Booked", "6"],
-                  ["Follow-up", "9"],
-                  ["Closed-won", "1"],
-                ].map(([k, v]) => (
-                  <div key={k} className="flex items-center justify-between">
-                    <span className="opacity-85">{k}</span>
-                    <span className="font-semibold">{v}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="md:col-span-3 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Recent activity</div>
-              <div className="mt-3 grid md:grid-cols-3 gap-3 text-sm">
-                <SummaryCard title="Evening inquiry" copy="Personal reply sent in under a minute. Booking link included." />
-                <SummaryCard title="Calendar booking" copy="Consultation added to the calendar with a reminder." />
-                <SummaryCard title="Follow-up" copy="Friendly nudge sent. Sequence stops when the lead replies." />
-              </div>
-            </div>
-          </div>
-        </GlassCard>
       </div>
     </div>
   );
@@ -601,14 +564,6 @@ function GlobalStyles() {
         opacity: 0.85;
         mix-blend-mode: soft-light;
       }
-      .dark .cursor-glow {
-        background: radial-gradient(680px 680px at var(--x) var(--y),
-          rgba(56,189,248,0.18),
-          rgba(167,139,250,0.10),
-          transparent 60%);
-        opacity: 0.9;
-      }
-
       @keyframes marquee {
         0% { transform: translateX(0%); }
         100% { transform: translateX(-50%); }
@@ -894,10 +849,12 @@ function northStarPath() {
 function MagneticButton({
   children,
   onClick,
+  type = "button",
   className = "",
 }: {
   children: React.ReactNode;
   onClick?: () => void;
+  type?: "button" | "submit";
   className?: string;
 }) {
   const ref = useRef<HTMLButtonElement | null>(null);
@@ -933,6 +890,7 @@ function MagneticButton({
   return (
     <motion.button
       ref={ref}
+      type={type}
       style={{ x: sx, y: sy }}
       onClick={onClick}
       className={
@@ -990,7 +948,7 @@ function GlassCard({ children, className = "" }: { children: React.ReactNode; cl
 --------------------------------------------- */
 function MarqueeLine() {
   const text =
-    "INSTANT REPLY · AUTO-BOOKING · FOLLOW-UP · NO MISSED LEADS · ";
+    "AI ASSISTANTS · AUTOMATED WORKFLOWS · LESS BUSYWORK · MORE TIME TO LIVE · ";
   return (
     <div className="relative z-10 border-y border-white/25 dark:border-white/10 bg-white/45 dark:bg-white/[0.05] backdrop-blur overflow-hidden">
       <div className="whitespace-nowrap flex">
@@ -1017,31 +975,6 @@ function Metric({ label, value, accent }: { label: string; value: string; accent
   );
 }
 
-function Badge({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="inline-flex items-center rounded-full border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] px-3 py-1 backdrop-blur">
-      {children}
-    </span>
-  );
-}
-
-function TinyAction({ children }: { children: React.ReactNode }) {
-  return (
-    <button className="text-xs rounded-full border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur hover:shadow transition">
-      {children}
-    </button>
-  );
-}
-
-function SummaryCard({ title, copy }: { title: string; copy: string }) {
-  return (
-    <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/60 dark:bg-white/[0.06] backdrop-blur p-4">
-      <div className="text-sm font-semibold">{title}</div>
-      <div className="mt-1 text-sm text-slate-800/85 dark:text-slate-100/80">{copy}</div>
-    </div>
-  );
-}
-
 /* ---------------------------------------------
    VISUALS
 --------------------------------------------- */
@@ -1056,7 +989,7 @@ function Waveform({
 }) {
   const say =
     text ??
-    "Today I captured 14 inquiries, qualified 6, booked 3 calls, and sent follow-ups with summaries.";
+    "Routine tasks organized, follow-ups prepared and workflows moving. Items needing your attention are clearly flagged.";
 
   // fewer, chunkier bars feels more like the ChatGPT call capsule
   const bars = useMemo(() => new Array(16).fill(0).map((_, i) => i), []);
@@ -1082,7 +1015,7 @@ function Waveform({
       for (let i = 0; i < w.length; i++) h = (h * 31 + w.charCodeAt(i)) >>> 0;
       const base = 0.55 + ((h % 100) / 100) * 0.45; // 0.55..1.0
       const emph =
-        /(\d)/.test(w) || /(captured|qualified|booked|follow)/i.test(w) ? 1.15 : 1.0;
+        /(\d)/.test(w) || /(organized|prepared|workflow|attention)/i.test(w) ? 1.15 : 1.0;
       return clamp(base * emph, 0.35, 1.25);
     };
 
