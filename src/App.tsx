@@ -380,119 +380,159 @@ function HomePage({ onReview }: { onReview: () => void }) {
    DEMO PAGE
 --------------------------------------------- */
 function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => void }) {
+  const [activeTab, setActiveTab] = useState("Overview");
+  const [message, setMessage] = useState("");
+  const [sentMessages, setSentMessages] = useState<string[]>([]);
+  const [showAllActivity, setShowAllActivity] = useState(false);
+
+  const navItems = [
+    { label: "Overview", icon: <LineChart className="h-4 w-4" /> },
+    { label: "Inbox", icon: <Inbox className="h-4 w-4" />, count: "3" },
+    { label: "Follow-ups", icon: <RefreshCw className="h-4 w-4" />, count: "2" },
+    { label: "Workflows", icon: <Workflow className="h-4 w-4" /> },
+    { label: "Activity", icon: <ClipboardList className="h-4 w-4" /> },
+  ];
+
+  const activities = [
+    ["09:42 AM", "New inquiry organized", "Lead details captured and added to the sample pipeline.", "green"],
+    ["09:18 AM", "Follow-up drafted", "A response is ready for your review before sending.", "blue"],
+    ["Yesterday", "Calendar request received", "Meeting details collected and awaiting confirmation.", "orange"],
+  ];
+
+  const sendMessage = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const clean = message.trim();
+    if (!clean) return;
+    setSentMessages((items) => [...items, clean]);
+    setMessage("");
+  };
+
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-8 pb-16">
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <GhostPill onClick={onBack} icon={<ChevronLeft className="h-4 w-4" />}>
-          Back
-        </GhostPill>
-        <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-          Talk about your workflow <ArrowRight className="h-4 w-4" />
-        </MagneticButton>
+    <div className="mx-auto max-w-[1440px] px-4 md:px-6 pt-5 pb-16">
+      <div className="mb-4 flex items-center justify-between">
+        <button onClick={onBack} className="inline-flex items-center gap-2 text-sm text-slate-600 hover:text-slate-950 transition">
+          <ChevronLeft className="h-4 w-4" /> Back to Creo
+        </button>
+        <span className="text-xs text-slate-500">Interactive product preview · sample data</span>
       </div>
 
-      <div className="mt-5">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div className="text-sm uppercase tracking-wider opacity-70">A look at your AI assistant in action</div>
-            <h1 className="mt-1 text-3xl md:text-4xl font-semibold leading-tight">
-              Your assistant is ready. <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">Your time is yours.</span>
-            </h1>
-          </div>
-          <div className="text-xs opacity-65">Illustrative example · not live client data</div>
-        </div>
-
-        <GlassCard className="p-0 overflow-hidden">
-          <div className="p-5 md:p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between gap-3">
-            <div>
-              <div className="text-sm font-semibold">Workflow overview</div>
-              <div className="text-xs opacity-75">Ask for help. Let your assistant handle the repeatable work.</div>
-            </div>
-            <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
-              <span className="inline-block h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
-              Demo view
-            </div>
-          </div>
-
-          <div className="p-4 md:p-6 space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <Metric label="Tasks handled" value="12" accent="blue" />
-              <Metric label="Hours saved" value="6" accent="blue" />
-              <Metric label="Workflows active" value="5" accent="blue" />
+      <div className="overflow-hidden rounded-[28px] border border-[#e8e2d7] bg-[#fffdf9] text-[#26343a] shadow-[0_28px_90px_rgba(54,45,30,0.12)]">
+        <div className="flex min-h-[760px] flex-col md:flex-row">
+          <aside className="w-full border-b border-[#eee8de] bg-[#fbf7ef] p-4 md:w-[228px] md:border-b-0 md:border-r md:p-5">
+            <div className="flex items-center gap-3 px-1">
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#263b3d] text-[#fff7eb] shadow-sm">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="text-[15px] font-bold tracking-[0.22em]">NOVAI</div>
+                <div className="text-[10px] uppercase tracking-[0.16em] text-[#8b918b]">by Creo</div>
+              </div>
             </div>
 
-            <div className="grid md:grid-cols-5 gap-3 items-stretch">
-              <div className="md:col-span-3 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-                <div className="text-xs uppercase tracking-wider opacity-70">Workflow activity</div>
-                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  {[
-                    ["01", "Request received", "Details captured"],
-                    ["02", "Information sorted", "Tools updated"],
-                    ["03", "Next step prepared", "Team notified"],
-                  ].map(([n, title, detail], index) => (
-                    <div key={n} className="rounded-xl border border-white/25 dark:border-white/10 bg-white/60 dark:bg-white/[0.05] p-3">
-                      <div className="flex items-center gap-2 text-xs opacity-70">
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-400/15 text-sky-700 dark:text-sky-200">{n}</span>
-                        {index === 2 ? "Ready for review" : "Completed"}
-                      </div>
-                      <div className="mt-3 text-sm font-semibold">{title}</div>
-                      <div className="mt-1 text-xs opacity-70">{detail}</div>
+            <div className="mt-8 hidden text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9b9a90] md:block">Workspace</div>
+            <nav className="mt-3 flex gap-1 overflow-x-auto md:flex-col md:overflow-visible">
+              {navItems.map((item) => (
+                <button
+                  key={item.label}
+                  onClick={() => setActiveTab(item.label)}
+                  className={`flex shrink-0 items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition md:w-full ${activeTab === item.label ? "bg-white font-semibold text-[#263b3d] shadow-[0_2px_10px_rgba(50,45,35,0.06)]" : "text-[#747b78] hover:bg-white/70 hover:text-[#263b3d]"}`}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                  {item.count && <span className="ml-auto rounded-full bg-[#f4e7d5] px-2 py-0.5 text-[10px] font-semibold text-[#9b6b35]">{item.count}</span>}
+                </button>
+              ))}
+            </nav>
+
+            <div className="mt-8 hidden rounded-2xl border border-[#e9e1d4] bg-white/70 p-3 md:block">
+              <div className="flex items-center gap-2 text-xs font-semibold"><span className="h-2 w-2 rounded-full bg-[#55ad82]" /> Assistant online</div>
+              <p className="mt-2 text-[11px] leading-relaxed text-[#858b86]">Your workspace is ready. NOVAI will flag anything that needs your attention.</p>
+            </div>
+
+            <div className="mt-8 hidden border-t border-[#e8e2d7] pt-4 md:block">
+              <button onClick={onReview} className="text-xs font-medium text-[#6c7772] hover:text-[#263b3d]">Talk to Creo <ArrowRight className="ml-1 inline h-3 w-3" /></button>
+            </div>
+          </aside>
+
+          <main className="min-w-0 flex-1 p-4 md:p-8">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="text-xs font-medium text-[#99998f]">THURSDAY · YOUR WORKSPACE</div>
+                <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#26343a] md:text-[30px]">{activeTab === "Overview" ? "Good morning." : activeTab}</h1>
+                <p className="mt-1 text-sm text-[#858b86]">{activeTab === "Overview" ? "Here’s what’s moving in your business today." : `A clear view of your ${activeTab.toLowerCase()}.`}</p>
+              </div>
+              <div className="flex items-center gap-2 rounded-full border border-[#e8e5dc] bg-white px-3 py-2 text-xs text-[#68736e]">
+                <span className="h-2 w-2 rounded-full bg-[#55ad82]" /> All systems ready
+              </div>
+            </div>
+
+            {activeTab === "Overview" ? (
+              <>
+                <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-[#eee8de] bg-white p-4">
+                    <div className="text-xs text-[#8b918b]">Handled today</div><div className="mt-2 text-3xl font-semibold tracking-tight">12</div><div className="mt-1 text-[11px] text-[#55a17b]">Tasks organized</div>
+                  </div>
+                  <div className="rounded-2xl border border-[#eee8de] bg-white p-4">
+                    <div className="text-xs text-[#8b918b]">Your time protected</div><div className="mt-2 text-3xl font-semibold tracking-tight">2.4h</div><div className="mt-1 text-[11px] text-[#559fc0]">Estimated · sample</div>
+                  </div>
+                  <div className="rounded-2xl border border-[#eee8de] bg-white p-4">
+                    <div className="text-xs text-[#8b918b]">Needs your review</div><div className="mt-2 text-3xl font-semibold tracking-tight">3</div><div className="mt-1 text-[11px] text-[#c58a48]">You stay in control</div>
+                  </div>
+                </div>
+
+                <div className="mt-5 grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
+                  <section className="rounded-2xl border border-[#eee8de] bg-white p-5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div><h2 className="text-sm font-semibold">Today’s activity</h2><p className="mt-1 text-xs text-[#92968f]">A quiet pulse on what’s getting done</p></div>
+                      <button onClick={() => setActiveTab("Activity")} className="text-xs font-medium text-[#559fc0]">View all</button>
                     </div>
-                  ))}
-                </div>
-                <div className="mt-4">
-                  <Waveform slow text="Request received. Information organized. Connected tools updated. Next step prepared for your team." />
-                </div>
-              </div>
+                    <div className="mt-5 space-y-4">
+                      {activities.slice(0, showAllActivity ? 3 : 2).map(([time, title, detail, tone]) => (
+                        <div key={title} className="flex gap-3">
+                          <div className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${tone === "green" ? "bg-[#55ad82]" : tone === "blue" ? "bg-[#75bddd]" : "bg-[#e5a45c]"}`} />
+                          <div className="min-w-0 flex-1"><div className="flex flex-wrap items-center justify-between gap-2"><div className="text-sm font-medium">{title}</div><div className="text-[10px] text-[#a0a198]">{time}</div></div><p className="mt-1 text-xs leading-relaxed text-[#8b918b]">{detail}</p></div>
+                        </div>
+                      ))}
+                    </div>
+                    <button onClick={() => setShowAllActivity((v) => !v)} className="mt-5 text-xs font-medium text-[#559fc0]">{showAllActivity ? "Show less" : "Show more activity"}</button>
+                  </section>
 
-              <div className="md:col-span-2 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs uppercase tracking-wider opacity-70">Your AI assistant</div>
-                  <div className="inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-400" /> Available</div>
+                  <section className="rounded-2xl border border-[#eee8de] bg-[#f8f5ee] p-5">
+                    <div className="flex items-center justify-between"><div><h2 className="text-sm font-semibold">A note from NOVAI</h2><p className="mt-1 text-xs text-[#92968f]">Your assistant’s daily brief</p></div><Sparkles className="h-4 w-4 text-[#d9954d]" /></div>
+                    <div className="mt-5 rounded-xl border border-[#eee7dc] bg-white p-4">
+                      <p className="text-sm leading-relaxed text-[#58635f]">Your new inquiries have been sorted and two follow-ups are ready to review. One calendar request still needs your confirmation.</p>
+                      <div className="mt-4 flex items-center gap-2 text-xs font-medium text-[#559a76]"><span className="h-1.5 w-1.5 rounded-full bg-[#55ad82]" /> Nothing urgent is waiting.</div>
+                    </div>
+                    <button onClick={() => setActiveTab("Inbox")} className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-[#263b3d]">Open your inbox <ArrowRight className="h-3 w-3" /></button>
+                  </section>
                 </div>
-                <div className="mt-3 space-y-3 text-sm">
-                  <div className="ml-5 rounded-2xl rounded-tr-sm bg-sky-400/15 p-3 text-slate-800 dark:text-slate-100">
-                    Can you organize today's new inquiries and prepare follow-ups?
-                  </div>
-                  <div className="mr-5 rounded-2xl rounded-tl-sm border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.06] p-3 text-slate-800/85 dark:text-slate-100/80">
-                    On it. I've sorted the new inquiries, updated your tracker and drafted follow-ups for your review.
-                  </div>
-                </div>
-                <div className="mt-3 rounded-xl border border-sky-400/20 bg-sky-400/10 p-3">
-                  <div className="text-xs opacity-70">Your time, protected</div>
-                  <div className="mt-1 text-sm font-semibold">Routine work handled. You stay in control.</div>
-                </div>
-              </div>
-            </div>
+              </>
+            ) : (
+              <section className="mt-7 rounded-2xl border border-[#eee8de] bg-white p-5">
+                <div className="flex items-center justify-between gap-3"><div><h2 className="text-sm font-semibold">{activeTab} at a glance</h2><p className="mt-1 text-xs text-[#92968f]">Example workspace content · not connected to live accounts</p></div><span className="rounded-full bg-[#e8f3ec] px-2.5 py-1 text-[10px] font-semibold text-[#4c9670]">Preview</span></div>
+                {activeTab === "Inbox" && <div className="mt-5 space-y-3">{[["Website inquiry","A new customer asked about your services.","Needs reply"],["Appointment request","A customer requested a time next week.","Review"],["New lead","Contact details captured from your website.","Organized"]].map(([title,desc,status]) => <div key={title} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#f0ece4] p-4"><div><div className="text-sm font-medium">{title}</div><div className="mt-1 text-xs text-[#8b918b]">{desc}</div></div><span className="rounded-full bg-[#f7efe3] px-3 py-1 text-[10px] text-[#a87842]">{status}</span></div>)}</div>}
+                {activeTab === "Follow-ups" && <div className="mt-5 space-y-3">{[["Reply to website inquiry","Draft prepared · awaiting your approval"],["Confirm appointment","Suggested response ready for review"]].map(([title,desc]) => <div key={title} className="flex items-center justify-between gap-3 rounded-xl border border-[#f0ece4] p-4"><div><div className="text-sm font-medium">{title}</div><div className="mt-1 text-xs text-[#8b918b]">{desc}</div></div><span className="text-xs font-medium text-[#559a76]">Review</span></div>)}</div>}
+                {activeTab === "Workflows" && <div className="mt-5 grid gap-3 sm:grid-cols-2">{[["Lead capture","Collect and organize incoming inquiries"],["Follow-up preparation","Prepare replies for your approval"],["Appointment requests","Gather details and flag conflicts"],["Daily business brief","Summarize what needs your attention"]].map(([title,desc]) => <div key={title} className="rounded-xl border border-[#f0ece4] p-4"><div className="flex items-center gap-2 text-sm font-medium"><Workflow className="h-4 w-4 text-[#559fc0]" />{title}</div><p className="mt-2 text-xs text-[#8b918b]">{desc}</p><div className="mt-3 text-[10px] font-semibold uppercase tracking-wider text-[#559a76]">Example workflow</div></div>)}</div>}
+                {activeTab === "Activity" && <div className="mt-5 space-y-4">{activities.map(([time,title,detail]) => <div key={title} className="border-b border-[#f0ece4] pb-4"><div className="flex justify-between gap-3"><div className="text-sm font-medium">{title}</div><div className="text-[10px] text-[#a0a198]">{time}</div></div><p className="mt-1 text-xs text-[#8b918b]">{detail}</p></div>)}</div>}
+              </section>
+            )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs opacity-65">
-              <span>Illustrative workflow · configured around each business</span>
-              <span>Human review stays in control</span>
-            </div>
-          </div>
-        </GlassCard>
+            <section className="mt-5 rounded-2xl border border-[#e9e2d6] bg-white p-5">
+              <div className="flex items-center justify-between gap-3"><div><div className="flex items-center gap-2 text-sm font-semibold"><Sparkles className="h-4 w-4 text-[#d9954d]" /> Ask NOVAI</div><p className="mt-1 text-xs text-[#92968f]">Give your assistant a task in plain language.</p></div><span className="text-[10px] text-[#a0a198]">Preview mode</span></div>
+              <div className="mt-4 space-y-2">
+                <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-[#f6f2e9] p-3 text-xs leading-relaxed text-[#58635f]">I can help organize requests, prepare follow-ups and keep your workflows moving. What would you like me to take care of?</div>
+                {sentMessages.map((item, i) => <div key={i} className="ml-auto max-w-[90%] rounded-2xl rounded-tr-sm bg-[#e5f2f7] p-3 text-xs text-[#3e687a]">{item}</div>)}
+                {sentMessages.length > 0 && <div className="max-w-[90%] rounded-2xl rounded-tl-sm bg-[#f6f2e9] p-3 text-xs leading-relaxed text-[#58635f]">This is a visual preview, so I haven’t connected to your business tools or run that task yet. Once NOVAI is connected, this is where the real work will happen.</div>}
+              </div>
+              <form onSubmit={sendMessage} className="mt-4 flex gap-2">
+                <input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Ask NOVAI to take care of something..." className="min-w-0 flex-1 rounded-xl border border-[#eae5db] bg-[#fffdf9] px-4 py-3 text-xs text-[#26343a] outline-none placeholder:text-[#a4a59d] focus:border-[#75bddd]" />
+                <button type="submit" className="inline-flex items-center justify-center rounded-xl bg-[#263b3d] px-4 text-sm font-medium text-white transition hover:bg-[#355052]">Send <ArrowRight className="ml-2 h-4 w-4" /></button>
+              </form>
+            </section>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] text-[#a0a198]"><span>NOVAI preview · sample information only</span><span>Actions require a connected assistant and approved integrations.</span></div>
+          </main>
+        </div>
       </div>
-
-      <section className="mt-8">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div className="text-sm uppercase tracking-wider opacity-70">What you're seeing</div>
-            <h2 className="mt-1 text-2xl font-semibold">An extra set of hands, whenever you need them.</h2>
-          </div>
-          <p className="max-w-md text-sm text-slate-800/80 dark:text-slate-100/75">Give your assistant a task in plain language. It coordinates the steps behind the scenes and brings you the result.</p>
-        </div>
-        <div className="mt-4 grid md:grid-cols-3 gap-3">
-          <SceneRow icon={<Zap className="h-5 w-5" />} title="Capture" copy="Your assistant receives requests and gathers the details." />
-          <SceneRow icon={<Workflow className="h-5 w-5" />} title="Connect" copy="It updates your CRM, calendar and other connected tools." />
-          <SceneRow icon={<LineChart className="h-5 w-5" />} title="Follow through" copy="It prepares follow-ups and flags decisions for your approval." />
-        </div>
-        <div className="mt-6 flex flex-wrap items-center gap-3">
-          <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-            Talk about your workflow <ArrowRight className="h-4 w-4" />
-          </MagneticButton>
-          <span className="text-xs opacity-65">Built around your business and the tools you already use.</span>
-        </div>
-      </section>
     </div>
   );
 }
