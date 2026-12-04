@@ -200,7 +200,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
             transition={{ delay: 0.12, duration: 0.6 }}
             className="max-w-2xl text-lg text-slate-800/90 dark:text-slate-100/85"
           >
-            Your business shouldn't have to spend its time managing tasks that could be handled by intelligent systems. We design AI assistants and automated workflows that reduce repetitive work, streamline operations, improve customer experiences and help businesses grow — without adding more to their team's workload.
+            AI assistants and automated workflows that take repetitive work off your team's plate — so you can focus on customers, growth and the work that matters.
           </motion.p>
 
           <motion.div
@@ -231,9 +231,9 @@ function HomePage({ onReview }: { onReview: () => void }) {
               Too much of running a business happens behind the scenes.
             </h2>
             <div className="mt-5 grid md:grid-cols-3 gap-3">
-              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The manual busywork" copy="Repetitive tasks pull your attention away from the work that actually moves your business forward." />
-              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The disconnected tools" copy="Your team loses time moving between platforms, copying information and keeping everything in sync." />
-              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The work that never ends" copy="Small recurring tasks add up — creating delays, extra costs and unnecessary mental load." />
+              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The manual busywork" copy="Manual tasks take time away from customers and growth." />
+              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The disconnected tools" copy="Disconnected tools create extra steps and missed details." />
+              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The work that never ends" copy="Small tasks add up to wasted time and higher costs." />
             </div>
           </GlassCard>
 
@@ -243,7 +243,7 @@ function HomePage({ onReview }: { onReview: () => void }) {
               Make more room for the work that matters
             </h3>
             <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
-              Thoughtfully designed AI systems can reduce manual work, streamline everyday operations and help your team do more without adding more to its plate.
+              Practical AI systems reduce busywork and help your team do more with less friction.
             </p>
             <div className="mt-5">
               <MagneticButton onClick={onReview} className="w-full bg-black text-white dark:bg-white dark:text-black">
@@ -284,9 +284,9 @@ function HomePage({ onReview }: { onReview: () => void }) {
           <GlassCard className="p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">How it works</div>
             <div className="mt-4 space-y-4 text-sm text-slate-800/85 dark:text-slate-100/80">
-              <StepLine n="01" title="Understand your workflow" copy="We identify the repetitive work, bottlenecks and opportunities costing your business time." />
-              <StepLine n="02" title="Design the right system" copy="We build around your goals, your team and the tools you already use." />
-              <StepLine n="03" title="Launch and refine" copy="We test the workflow, make improvements and help it keep delivering value as your business evolves." />
+              <StepLine n="01" title="Understand your workflow" copy="We find the tasks slowing your team down." />
+              <StepLine n="02" title="Design the right system" copy="We design around your goals and existing tools." />
+              <StepLine n="03" title="Launch and refine" copy="We test, refine and improve the system with you." />
             </div>
           </GlassCard>
         </div>
@@ -374,111 +374,110 @@ function HomePage({ onReview }: { onReview: () => void }) {
 --------------------------------------------- */
 function DemoPage({ onBack, onReview }: { onBack: () => void; onReview: () => void }) {
   return (
-    <div className="mx-auto max-w-7xl px-6 pt-10 pb-16">
+    <div className="mx-auto max-w-7xl px-6 pt-8 pb-16">
       <div className="flex items-center justify-between gap-3 flex-wrap">
         <GhostPill onClick={onBack} icon={<ChevronLeft className="h-4 w-4" />}>
           Back
         </GhostPill>
         <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-          Explore the workflow <ArrowRight className="h-4 w-4" />
+          Talk about your workflow <ArrowRight className="h-4 w-4" />
         </MagneticButton>
       </div>
 
-      <div className="mt-6 grid lg:grid-cols-2 gap-6 items-start">
-        <GlassCard className="p-7">
-          <div className="text-sm uppercase tracking-wider opacity-70">Demo narrative</div>
-          <h1 className="mt-2 text-4xl font-semibold leading-tight">
-            From repetitive work to{" "}
-            <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">
-              a better way to work.
-            </span>
-          </h1>
-          <p className="mt-3 text-slate-800/85 dark:text-slate-100/80">
-            Here's an example of how connected AI assistants and automated workflows can handle routine tasks, organize information, support customer communication and keep work moving — while your team stays in control.
-          </p>
-
-          <div className="mt-6 space-y-3">
-            <SceneRow
-              icon={<Zap className="h-5 w-5" />}
-              title="01 — Routine work gets handled"
-              copy="A recurring task is triggered automatically. Information is collected, organized and sent to the right place without someone having to do it manually."
-            />
-            <SceneRow
-              icon={<Workflow className="h-5 w-5" />}
-              title="02 — Your tools work together"
-              copy="Connected tools share the right information, prepare updates and keep each step moving without constant switching between apps."
-            />
-            <SceneRow
-              icon={<LineChart className="h-5 w-5" />}
-              title="03 — You focus on what matters"
-              copy="Your team gets a clear view of what's done, what's next and what needs a human decision — with more time for customers and growth."
-            />
+      <div className="mt-5">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-sm uppercase tracking-wider opacity-70">A look inside an automated workflow</div>
+            <h1 className="mt-1 text-3xl md:text-4xl font-semibold leading-tight">
+              Less busywork. <span className="bg-gradient-to-r from-orange-500 via-sky-400 to-emerald-400 bg-clip-text text-transparent">More momentum.</span>
+            </h1>
           </div>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
-              Explore the workflow <ArrowRight className="h-4 w-4" />
-            </MagneticButton>
-          </div>
-        </GlassCard>
+          <div className="text-xs opacity-65">Illustrative example · not live client data</div>
+        </div>
 
         <GlassCard className="p-0 overflow-hidden">
-          <div className="p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between">
+          <div className="p-5 md:p-6 border-b border-white/25 dark:border-white/10 flex items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-semibold">Example automated workflow</div>
-              <div className="text-xs opacity-75">Illustrative example · task trigger → connected tools → completed workflow</div>
+              <div className="text-sm font-semibold">Workflow overview</div>
+              <div className="text-xs opacity-75">One connected system, handling routine work in the background</div>
             </div>
             <div className="inline-flex items-center gap-2 text-xs rounded-full border border-white/30 dark:border-white/12 bg-white/70 dark:bg-white/[0.08] px-3 py-1.5 backdrop-blur">
               <span className="inline-block h-2 w-2 rounded-full bg-sky-400 animate-pulse" />
-              Example
+              Demo view
             </div>
           </div>
 
-          <div className="p-6 space-y-4">
-            <div className="grid grid-cols-3 gap-3">
+          <div className="p-4 md:p-6 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <Metric label="Tasks handled" value="12" accent="blue" />
               <Metric label="Hours saved" value="6" accent="blue" />
               <Metric label="Workflows active" value="5" accent="blue" />
             </div>
 
-            <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Illustrative assistant summary</div>
-              <div className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                “Routine updates are complete, information is organized and recurring tasks are moving. Your team has a clear summary of what needs attention and what has already been handled.”
-              </div>
-              <div className="mt-3">
-                <Waveform slow text="Task triggered. Information organized. Updates prepared. Workflow completed. One item flagged for your attention." />
-              </div>
-            </div>
-
-            <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Recent activity</div>
-              <div className="mt-3 space-y-2 text-sm text-slate-900/80 dark:text-slate-100/80">
-                {[
-                  ["Information received", "Details organized automatically"],
-                  ["Routine update", "Prepared and shared"],
-                  ["Next step", "Task routed to the right person"],
-                ].map(([a, b]) => (
-                  <div key={a} className="flex items-center justify-between gap-3">
-                    <div className="inline-flex items-center gap-2">
-                      <span className="inline-block h-2 w-2 rounded-full bg-sky-400" />
-                      <span className="font-medium">{a}</span>
+            <div className="grid md:grid-cols-5 gap-3 items-stretch">
+              <div className="md:col-span-3 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
+                <div className="text-xs uppercase tracking-wider opacity-70">Workflow activity</div>
+                <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {[
+                    ["01", "Request received", "Details captured"],
+                    ["02", "Information sorted", "Tools updated"],
+                    ["03", "Next step prepared", "Team notified"],
+                  ].map(([n, title, detail], index) => (
+                    <div key={n} className="rounded-xl border border-white/25 dark:border-white/10 bg-white/60 dark:bg-white/[0.05] p-3">
+                      <div className="flex items-center gap-2 text-xs opacity-70">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-sky-400/15 text-sky-700 dark:text-sky-200">{n}</span>
+                        {index === 2 ? "Ready for review" : "Completed"}
+                      </div>
+                      <div className="mt-3 text-sm font-semibold">{title}</div>
+                      <div className="mt-1 text-xs opacity-70">{detail}</div>
                     </div>
-                    <div className="opacity-75 text-right">{b}</div>
-                  </div>
-                ))}
+                  ))}
+                </div>
+                <div className="mt-4">
+                  <Waveform slow text="Request received. Information organized. Connected tools updated. Next step prepared for your team." />
+                </div>
+              </div>
+
+              <div className="md:col-span-2 rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
+                <div className="text-xs uppercase tracking-wider opacity-70">Assistant summary</div>
+                <p className="mt-3 text-sm text-slate-800/85 dark:text-slate-100/80">
+                  Routine work is handled. Your team gets a clear summary and only steps in when a human decision is needed.
+                </p>
+                <div className="mt-4 rounded-xl border border-sky-400/20 bg-sky-400/10 p-3">
+                  <div className="text-xs opacity-70">Needs your attention</div>
+                  <div className="mt-1 text-sm font-semibold">1 item flagged for review</div>
+                </div>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/25 dark:border-white/10 bg-white/70 dark:bg-white/[0.08] backdrop-blur p-4">
-              <div className="text-xs uppercase tracking-wider opacity-70">Behind the scenes</div>
-              <p className="mt-2 text-sm text-slate-800/85 dark:text-slate-100/80">
-                Task triggered → information organized → connected tools updated → next step prepared → human review when needed. An illustrative workflow, configured around your business.
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs opacity-65">
+              <span>Illustrative workflow · configured around each business</span>
+              <span>Human review stays in control</span>
             </div>
           </div>
         </GlassCard>
       </div>
+
+      <section className="mt-8">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <div className="text-sm uppercase tracking-wider opacity-70">What you're seeing</div>
+            <h2 className="mt-1 text-2xl font-semibold">AI handles the routine. Your team stays in control.</h2>
+          </div>
+          <p className="max-w-md text-sm text-slate-800/80 dark:text-slate-100/75">A simple example of how connected tools can take repetitive steps off your team's plate.</p>
+        </div>
+        <div className="mt-4 grid md:grid-cols-3 gap-3">
+          <SceneRow icon={<Zap className="h-5 w-5" />} title="Capture" copy="New requests and information are collected automatically." />
+          <SceneRow icon={<Workflow className="h-5 w-5" />} title="Connect" copy="Your tools share information and keep routine steps moving." />
+          <SceneRow icon={<LineChart className="h-5 w-5" />} title="Follow through" copy="Updates are prepared and anything needing a person is flagged." />
+        </div>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <MagneticButton onClick={onReview} className="bg-black text-white dark:bg-white dark:text-black">
+            Talk about your workflow <ArrowRight className="h-4 w-4" />
+          </MagneticButton>
+          <span className="text-xs opacity-65">Built around your business and the tools you already use.</span>
+        </div>
+      </section>
     </div>
   );
 }
