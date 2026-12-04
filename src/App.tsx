@@ -4,9 +4,12 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motio
 import {
   ArrowRight,
   ChevronLeft,
+  ClipboardList,
+  Inbox,
   LineChart,
   Moon,
   Play,
+  RefreshCw,
   Sparkles,
   Sun,
   Workflow,
@@ -228,12 +231,16 @@ function HomePage({ onReview }: { onReview: () => void }) {
           <GlassCard className="lg:col-span-2 p-6">
             <div className="text-sm uppercase tracking-wider opacity-70">The problem</div>
             <h2 className="text-2xl font-semibold mt-1">
-              Too much of running a business happens behind the scenes.
+              It’s the little things that add up.
             </h2>
-            <div className="mt-5 grid md:grid-cols-3 gap-3">
-              <MiniOutcome icon={<Zap className="h-4 w-4" />} title="The manual busywork" copy="Manual tasks take time away from customers and growth." />
-              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="The disconnected tools" copy="Disconnected tools create extra steps and missed details." />
-              <MiniOutcome icon={<LineChart className="h-4 w-4" />} title="The work that never ends" copy="Small tasks add up to wasted time and higher costs." />
+            <p className="mt-2 max-w-2xl text-sm text-slate-800/85 dark:text-slate-100/80">
+              Running a business comes with a thousand small tasks. When they all need your attention, the work that actually moves your business forward gets pushed aside.
+            </p>
+            <div className="mt-5 grid md:grid-cols-2 gap-3">
+              <MiniOutcome icon={<Inbox className="h-4 w-4" />} title="Missed opportunities" copy="Inquiries go unanswered, leads get forgotten and follow-ups fall through the cracks." />
+              <MiniOutcome icon={<ClipboardList className="h-4 w-4" />} title="Endless admin" copy="Scheduling, data entry, emails and repetitive tasks eat into your day." />
+              <MiniOutcome icon={<Workflow className="h-4 w-4" />} title="Disconnected tools" copy="You’re constantly switching between apps, copying information and trying to keep everything organized." />
+              <MiniOutcome icon={<RefreshCw className="h-4 w-4" />} title="The never-ending to-do list" copy="Small tasks keep piling up, leaving less time for customers, growth and the work you actually want to do." />
             </div>
           </GlassCard>
 
